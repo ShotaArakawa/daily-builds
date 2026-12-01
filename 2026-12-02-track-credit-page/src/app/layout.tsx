@@ -1,0 +1,21 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+
+const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site),
+  title: { default: "TrackPage — 楽曲の配信リンク&クレジットを1ページに", template: "%s | TrackPage" },
+  description:
+    "歌ってみた・ボカロP・インディーバンド向け。Spotify / Apple Music / YouTube / ニコニコのリンクと参加クレジットを1ページにまとめて、X・YouTube概要欄で共有。登録不要・無料。",
+};
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ja">
+      <body>{children}</body>
+    </html>
+  );
+}
