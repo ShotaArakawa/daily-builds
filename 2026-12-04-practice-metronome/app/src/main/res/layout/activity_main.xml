@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- ヘッダー -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textColor="@color/text"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/Label"
+                    android:text="@string/tagline" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/historyButton"
+                style="@style/SmallButton"
+                android:layout_width="wrap_content"
+                android:layout_weight="0"
+                android:paddingHorizontal="16dp"
+                android:text="@string/history"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- 今日 / 連続 / 7日間 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView style="@style/Label" android:text="@string/today" />
+                <TextView android:id="@+id/statToday" style="@style/StatValue" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView style="@style/Label" android:text="@string/streak" />
+                <TextView android:id="@+id/statStreak" style="@style/StatValue"
+                    android:textColor="@color/accent" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView style="@style/Label" android:text="@string/week" />
+                <TextView android:id="@+id/statWeek" style="@style/StatValue" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.shotaarakawa.tempolog.ui.BeatView
+            android:id="@+id/beatView"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp" />
+
+        <!-- BPM -->
+        <TextView
+            android:id="@+id/bpmText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:textColor="@color/text"
+            android:textSize="88sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Label"
+            android:layout_width="match_parent"
+            android:gravity="center"
+            android:text="@string/bpm" />
+
+        <SeekBar
+            android:id="@+id/bpmSeek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:max="270" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/minus5" style="@style/SmallButton" android:text="−5" />
+            <Button android:id="@+id/minus1" style="@style/SmallButton" android:text="−1" />
+            <Button android:id="@+id/tap" style="@style/SmallButton" android:layout_weight="1.4"
+                android:text="@string/tap" android:textColor="@color/beat" />
+            <Button android:id="@+id/plus1" style="@style/SmallButton" android:text="+1" />
+            <Button android:id="@+id/plus5" style="@style/SmallButton" android:text="+5" />
+        </LinearLayout>
+
+        <!-- 拍子・分割・音色 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView style="@style/Label" android:text="@string/beats_per_bar" />
+                <Spinner android:id="@+id/beatsSpinner"
+                    android:layout_width="match_parent" android:layout_height="48dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView style="@style/Label" android:text="@string/subdivision" />
+                <Spinner android:id="@+id/subSpinner"
+                    android:layout_width="match_parent" android:layout_height="48dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView style="@style/Label" android:text="@string/sound" />
+                <Spinner android:id="@+id/soundSpinner"
+                    android:layout_width="match_parent" android:layout_height="48dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <Switch
+            android:id="@+id/accentSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/accent"
+            android:textColor="@color/text" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView style="@style/Label" android:text="@string/volume" />
+            <SeekBar
+                android:id="@+id/volumeSeek"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="100" />
+        </LinearLayout>
+
+        <CheckBox
+            android:id="@+id/clickOff"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/metronome_off"
+            android:textColor="@color/text" />
+
+        <!-- 練習項目・タイマー -->
+        <AutoCompleteTextView
+            android:id="@+id/itemInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:completionThreshold="0"
+            android:hint="@string/item_hint"
+            android:imeOptions="actionDone"
+            android:inputType="text"
+            android:maxLength="60"
+            android:textColor="@color/text"
+            android:textColorHint="@color/muted" />
+
+        <TextView
+            android:id="@+id/timerText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center"
+            android:text="00:00"
+            android:textColor="@color/text"
+            android:textSize="40sp" />
+
+        <Button
+            android:id="@+id/startStop"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_primary"
+            android:stateListAnimator="@null"
+            android:text="@string/start"
+            android:textAllCaps="false"
+            android:textColor="@color/on_accent"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- 広告枠(無料版)。広告非表示を購入すると消える -->
+        <LinearLayout
+            android:id="@+id/adSlot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:minHeight="50dp"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/adContainer"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card">
+
+                <TextView
+                    style="@style/Label"
+                    android:layout_gravity="center"
+                    android:text="@string/ad_placeholder" />
+            </FrameLayout>
+
+            <Button
+                android:id="@+id/removeAds"
+                style="@style/SmallButton"
+                android:layout_width="wrap_content"
+                android:layout_weight="0"
+                android:paddingHorizontal="12dp"
+                android:text="@string/remove_ads"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

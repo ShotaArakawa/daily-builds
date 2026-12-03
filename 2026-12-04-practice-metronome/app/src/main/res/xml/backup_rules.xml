@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 練習記録(DB)と設定を Google バックアップ対象にする(機種変更しても記録が残る) -->
+<full-backup-content>
+    <include domain="database" path="tempolog.db" />
+    <include domain="sharedpref" path="settings.xml" />
+</full-backup-content>

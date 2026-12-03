@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TempoLog</string>
+    <string name="tagline">Metronome + practice log</string>
+    <string name="bpm">BPM</string>
+    <string name="tap">TAP</string>
+    <string name="start">Start practice</string>
+    <string name="stop">Stop &amp; save</string>
+    <string name="beats_per_bar">Beats</string>
+    <string name="subdivision">Subdivision</string>
+    <string name="accent">Accent 1st beat</string>
+    <string name="sound">Sound</string>
+    <string name="sound_beep">Beep</string>
+    <string name="sound_wood">Wood</string>
+    <string name="volume">Volume</string>
+    <string name="item_hint">What are you practicing? (song, exercise…)</string>
+    <string name="metronome_off">Click off (timer only)</string>
+    <string name="today">Today</string>
+    <string name="week">7 days</string>
+    <string name="streak">Streak</string>
+    <string name="streak_days">%d days</string>
+    <string name="best_streak">Best streak</string>
+    <string name="total">Total</string>
+    <string name="history">History</string>
+    <string name="progress_by_item">Tempo progress by item</string>
+    <string name="item_progress_line">%1$s\n%2$d → %3$d BPM (+%4$d%%) · %5$s · %6$d sessions</string>
+    <string name="item_progress_line_no_tempo">%1$s\n%2$s · %3$d sessions</string>
+    <string name="recent">Recent sessions</string>
+    <string name="session_line">%1$s  %2$s  %3$s BPM  %4$s</string>
+    <string name="no_sessions">No sessions yet. Press “Start practice” to record your first one.</string>
+    <string name="saved">Saved %s of practice</string>
+    <string name="too_short">Under 10 seconds — not saved</string>
+    <string name="delete_title">Delete this session?</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="exported">CSV exported</string>
+    <string name="export_failed">Export failed</string>
+    <string name="remove_ads">Remove ads</string>
+    <string name="ad_placeholder">Ad space</string>
+</resources>

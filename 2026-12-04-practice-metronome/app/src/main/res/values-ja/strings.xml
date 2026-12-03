@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TempoLog</string>
+    <string name="tagline">メトロノーム+練習記録</string>
+    <string name="bpm">BPM</string>
+    <string name="tap">タップ</string>
+    <string name="start">練習スタート</string>
+    <string name="stop">終了して記録</string>
+    <string name="beats_per_bar">拍子</string>
+    <string name="subdivision">分割</string>
+    <string name="accent">1拍目を強調</string>
+    <string name="sound">音色</string>
+    <string name="sound_beep">ビープ</string>
+    <string name="sound_wood">ウッド</string>
+    <string name="volume">音量</string>
+    <string name="item_hint">練習する曲・課題(例: 課題曲A / スケール)</string>
+    <string name="metronome_off">クリックなし(タイマーのみ)</string>
+    <string name="today">今日</string>
+    <string name="week">7日間</string>
+    <string name="streak">連続</string>
+    <string name="streak_days">%d日</string>
+    <string name="best_streak">最長連続</string>
+    <string name="total">累計</string>
+    <string name="history">練習記録</string>
+    <string name="progress_by_item">項目ごとのテンポの伸び</string>
+    <string name="item_progress_line">%1$s\n%2$d → %3$d BPM(+%4$d%%)・%5$s・%6$d回</string>
+    <string name="item_progress_line_no_tempo">%1$s\n%2$s・%3$d回</string>
+    <string name="recent">最近の練習</string>
+    <string name="session_line">%1$s  %2$s  %3$s BPM  %4$s</string>
+    <string name="no_sessions">まだ記録がありません。「練習スタート」で最初の練習を記録しましょう。</string>
+    <string name="saved">%s の練習を記録しました</string>
+    <string name="too_short">10秒未満のため記録しませんでした</string>
+    <string name="delete_title">この記録を削除しますか?</string>
+    <string name="delete">削除</string>
+    <string name="cancel">キャンセル</string>
+    <string name="export_csv">CSVで書き出し</string>
+    <string name="exported">CSVを書き出しました</string>
+    <string name="export_failed">書き出しに失敗しました</string>
+    <string name="remove_ads">広告を消す</string>
+    <string name="ad_placeholder">広告枠</string>
+</resources>

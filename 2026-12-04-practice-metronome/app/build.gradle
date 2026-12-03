@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.shotaarakawa.tempolog'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.shotaarakawa.tempolog'
+        minSdk 26          // java.time と AudioTrack.Builder を素で使うため
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    // 依存ライブラリなし(フレームワークのみ)で APK を小さく保つ。
+    // 広告・課金を入れるときは README の「広告と広告非表示」を参照して追加する:
+    // implementation 'com.google.android.gms:play-services-ads:23.6.0'
+    // implementation 'com.android.billingclient:billing:7.1.1'
+    testImplementation 'junit:junit:4.13.2'
+}
