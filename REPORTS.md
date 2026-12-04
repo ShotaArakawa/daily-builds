@@ -4,6 +4,7 @@
 各日報は `reports/YYYY-MM-DD.md` に保存されます。
 
 <!-- 新しい日報はこの行のすぐ下に追加 -->
+- [2026-12-05 PocketWave 軽量ウェーブテーブル・シンセ(VST)](reports/2026-12-05.md)
 - [2026-12-04 TempoLog メトロノーム+練習記録(Android)](reports/2026-12-04.md)
 - [2026-12-03 SilkEss ボーカル向けディエッサー(VST)](reports/2026-12-03.md)
 - [2026-12-02 TrackPage 楽曲クレジット&リンクページ(Web)](reports/2026-12-02.md)

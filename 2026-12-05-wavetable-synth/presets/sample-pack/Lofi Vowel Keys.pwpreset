@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PARAMS presetName="Lofi Vowel Keys">
+  <PARAM id="bank" value="1"/>
+  <PARAM id="position" value="0.15"/>
+  <PARAM id="lfoRate" value="0.3"/>
+  <PARAM id="lfoDepth" value="0.25"/>
+  <PARAM id="sub" value="0.0"/>
+  <PARAM id="unison" value="1"/>
+  <PARAM id="detune" value="0.15"/>
+  <PARAM id="spread" value="0.7"/>
+  <PARAM id="cutoff" value="2600"/>
+  <PARAM id="resonance" value="0.15"/>
+  <PARAM id="filterEnv" value="0.25"/>
+  <PARAM id="keyTrack" value="0.5"/>
+  <PARAM id="ampA" value="0.004"/>
+  <PARAM id="ampD" value="1.4"/>
+  <PARAM id="ampS" value="0.35"/>
+  <PARAM id="ampR" value="0.7"/>
+  <PARAM id="fltA" value="0.005"/>
+  <PARAM id="fltD" value="0.8"/>
+  <PARAM id="fltS" value="0.0"/>
+  <PARAM id="fltR" value="0.3"/>
+  <PARAM id="velocity" value="0.7"/>
+  <PARAM id="glide" value="0.0"/>
+  <PARAM id="gain" value="-6.0"/>
+</PARAMS>

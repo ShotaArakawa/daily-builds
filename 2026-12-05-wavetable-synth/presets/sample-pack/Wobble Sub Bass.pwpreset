@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PARAMS presetName="Wobble Sub Bass">
+  <PARAM id="bank" value="1"/>
+  <PARAM id="position" value="0.3"/>
+  <PARAM id="lfoRate" value="3.0"/>
+  <PARAM id="lfoDepth" value="0.9"/>
+  <PARAM id="sub" value="0.8"/>
+  <PARAM id="unison" value="1"/>
+  <PARAM id="detune" value="0.15"/>
+  <PARAM id="spread" value="0.7"/>
+  <PARAM id="cutoff" value="900"/>
+  <PARAM id="resonance" value="0.45"/>
+  <PARAM id="filterEnv" value="0.0"/>
+  <PARAM id="keyTrack" value="0.2"/>
+  <PARAM id="ampA" value="0.002"/>
+  <PARAM id="ampD" value="0.3"/>
+  <PARAM id="ampS" value="1.0"/>
+  <PARAM id="ampR" value="0.12"/>
+  <PARAM id="fltA" value="0.005"/>
+  <PARAM id="fltD" value="0.4"/>
+  <PARAM id="fltS" value="0.0"/>
+  <PARAM id="fltR" value="0.3"/>
+  <PARAM id="velocity" value="0.7"/>
+  <PARAM id="glide" value="0.05"/>
+  <PARAM id="gain" value="-6.0"/>
+</PARAMS>
