@@ -1,0 +1,6 @@
+{
+  "type": "vst",
+  "target": "SilkEss",
+  "product": "SilkEss Free",
+  "cmake_flags": "-DSILK_PRO=OFF -DSILK_BUILD_TESTS=OFF"
+}

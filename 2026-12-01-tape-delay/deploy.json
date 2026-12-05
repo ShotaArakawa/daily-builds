@@ -1,0 +1,6 @@
+{
+  "type": "vst",
+  "target": "DriftDelay",
+  "product": "DriftDelay Free",
+  "cmake_flags": "-DDRIFT_PRO=OFF -DDRIFT_BUILD_TESTS=OFF"
+}

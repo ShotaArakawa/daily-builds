@@ -1,0 +1,139 @@
+# deploy.json があるフォルダを自動で公開する。
+# - Web(type: pages / workers): Cloudflare にデプロイ(Secrets に CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID が必要。無ければスキップ)
+# - VST(type: vst): Windows で無料版 VST3 をビルドし、下書きリリースに zip を置く(公開は手動で確認してから)
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "デプロイするフォルダ名(空欄なら deploy.json がある全フォルダ)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      web: ${{ steps.find.outputs.web }}
+      vst: ${{ steps.find.outputs.vst }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: find
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+          INPUT_FOLDER: ${{ github.event.inputs.folder }}
+        run: python3 .github/scripts/detect.py
+
+  web:
+    needs: detect
+    if: needs.detect.outputs.web != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.detect.outputs.web) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.app.folder }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Secrets の確認
+        id: secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID が未設定なので ${{ matrix.app.folder }} のデプロイをスキップしました"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+        working-directory: .
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.ok == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.app.folder }}/package-lock.json
+      - name: 依存関係のインストール
+        if: steps.secrets.outputs.ok == 'true'
+        run: npm ci
+      - name: ビルド
+        if: steps.secrets.outputs.ok == 'true'
+        run: ${{ matrix.app.build }}
+      - name: Cloudflare Pages へデプロイ
+        if: steps.secrets.outputs.ok == 'true' && matrix.app.type == 'pages'
+        env:
+          PROJECT: ${{ matrix.app.name }}
+          OUTPUT: ${{ matrix.app.output }}
+        run: |
+          npx --yes wrangler@4 pages project create "$PROJECT" --production-branch main || true
+          npx --yes wrangler@4 pages deploy "$OUTPUT" --project-name "$PROJECT" --branch main | tee deploy.log
+      - name: Cloudflare Workers へデプロイ
+        if: steps.secrets.outputs.ok == 'true' && matrix.app.type == 'workers'
+        run: ${{ matrix.app.deploy }} | tee deploy.log
+      - name: 公開URLをまとめに書く
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          {
+            echo "### ${{ matrix.app.folder }}"
+            grep -oE 'https://[A-Za-z0-9.-]+\.(pages|workers)\.dev[^ ]*' deploy.log | sort -u || echo "(URLを取得できませんでした。ログを確認してください)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  vst:
+    needs: detect
+    if: needs.detect.outputs.vst != '[]'
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: ${{ fromJSON(needs.detect.outputs.vst) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: CMake 設定(無料版)
+        shell: bash
+        run: cmake -S "${{ matrix.plugin.folder }}" -B build -G "Visual Studio 17 2022" -A x64 ${{ matrix.plugin.cmake_flags }}
+      - name: ビルド(VST3)
+        shell: bash
+        run: cmake --build build --config Release --target "${{ matrix.plugin.target }}_VST3" --parallel
+      - name: zip にまとめる
+        id: zip
+        shell: bash
+        run: |
+          SRC="build/${{ matrix.plugin.target }}_artefacts/Release/VST3/${{ matrix.plugin.product }}.vst3"
+          NAME="$(echo '${{ matrix.plugin.product }}' | tr ' ' '-')-v${{ matrix.plugin.version }}-win-vst3.zip"
+          7z a "$NAME" "$SRC"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.zip.outputs.name }}
+          path: ${{ steps.zip.outputs.name }}
+      - name: 下書きリリースに置く
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ matrix.plugin.folder }}-v${{ matrix.plugin.version }}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --draft --target "${{ github.sha }}" \
+              --title "${{ matrix.plugin.product }} v${{ matrix.plugin.version }}" \
+              --notes "Windows 64bit 用 VST3(無料版)。自動ビルドの下書きです。DAWで確認してから公開してください。"
+          fi
+          gh release upload "$TAG" "${{ steps.zip.outputs.name }}" --clobber
+          echo "### ${{ matrix.plugin.product }}: 下書きリリース $TAG に ${{ steps.zip.outputs.name }} を置きました" >> "$GITHUB_STEP_SUMMARY"

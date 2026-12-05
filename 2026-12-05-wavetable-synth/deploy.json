@@ -1,0 +1,6 @@
+{
+  "type": "vst",
+  "target": "PocketWave",
+  "product": "PocketWave Free",
+  "cmake_flags": "-DPW_PRO=OFF -DPW_BUILD_TESTS=OFF"
+}

@@ -14,3 +14,7 @@
 | `reports/` | 日報本体(`YYYY-MM-DD.md`) |
 | `LOG.md` | 実行ログ(1実行1行) |
 | `CLAUDE.md` | 自動実行時のルール |
+
+## 自動デプロイ
+
+`deploy.json` があるフォルダは、push すると GitHub Actions が自動で公開します(Web → Cloudflare、VST → Windows版を下書きリリース)。設定方法と最初の準備は [DEPLOY.md](DEPLOY.md) を参照。

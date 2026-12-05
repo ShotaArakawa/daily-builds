@@ -1,0 +1,6 @@
+{
+  "type": "workers",
+  "name": "trackpage",
+  "build": "npx opennextjs-cloudflare build",
+  "deploy": "npx opennextjs-cloudflare deploy"
+}
