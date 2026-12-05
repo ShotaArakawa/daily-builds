@@ -8,3 +8,4 @@
 | 2026-12-03 | VST | SilkEss ボーカル向けディエッサー(`2026-12-03-vocal-deesser/`) | Linuxでビルド(Pro/Free)・DSPテスト18件・UI表示確認 | Windowsビルド&歌声で調整、次回はAndroid「練習用メトロノーム+練習記録」 |
 | 2026-12-04 | Android | TempoLog メトロノーム+練習記録(`2026-12-04-practice-metronome/`) | coreテスト15件成功、Androidビルドは未実施(SDK取得不可) | Android Studioでビルド&実機確認、次回はVST「軽量ウェーブテーブル・シンセ」 |
 | 2026-12-05 | VST | PocketWave 軽量ウェーブテーブル・シンセ(`2026-12-05-wavetable-synth/`) | Linuxでビルド(Pro/Free)・DSPテスト20件・UI表示確認、8音×ユニゾン4でCPU約2% | Windowsビルド&DAWで演奏・プリセット調整、次回はWeb「コード進行ジェネレーター」 |
+| 2026-12-06 | Web | ChordRoll コード進行メーカー&MIDI書き出し(`2026-12-06-chord-progression-midi/`) | npm ci・ビルド・テスト29件・Playwright E2E成功、deploy.json(pages: chordroll)配置 | Cloudflare Secrets登録で公開&試聴調整、次回はAndroid「音感トレーナー」 |

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>コード進行メーカー ChordRoll|ジャンルを選んで試聴・MIDIで無料ダウンロード</title>
+    <meta name="description" content="キー・ジャンル・雰囲気を選ぶだけでコード進行を自動生成。ブラウザで試聴して、そのままMIDIファイルでDAWに持っていけます。王道進行・小室進行・丸サ進行などの定番もワンクリック。登録不要・無料。" />
+    <link rel="canonical" href="https://chordroll.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="コード進行メーカー ChordRoll" />
+    <meta property="og:description" content="ジャンルと雰囲気を選ぶだけ。コード進行を試聴してMIDIで書き出せる無料ツール" />
+    <meta property="og:url" content="https://chordroll.pages.dev/" />
+    <meta property="og:image" content="https://chordroll.pages.dev/ogp.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#14121f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"ChordRoll","alternateName":"コード進行メーカー","url":"https://chordroll.pages.dev/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="/"><span class="logo-mark">♪</span> ChordRoll</a>
+      <span class="tagline">コード進行メーカー</span>
+      <button id="pro-btn" class="pro-badge" type="button">Pro</button>
+    </header>
+
+    <main>
+      <section class="panel controls" aria-label="生成の設定">
+        <label>キー
+          <select id="key"></select>
+        </label>
+        <label>ジャンル
+          <select id="genre"></select>
+        </label>
+        <div class="field">
+          <span class="field-label">雰囲気</span>
+          <div id="mood" class="seg" role="radiogroup"></div>
+        </div>
+        <div class="field">
+          <span class="field-label">長さ</span>
+          <div id="bars" class="seg" role="radiogroup"></div>
+        </div>
+        <label>スパイス <output id="spice-out">1</output>
+          <input id="spice" type="range" min="0" max="3" step="1" value="1" />
+        </label>
+        <label>テンポ <output id="tempo-out">120</output>
+          <input id="tempo" type="range" min="60" max="200" step="1" value="120" />
+        </label>
+      </section>
+
+      <section class="panel result" aria-label="コード進行">
+        <div class="result-head">
+          <h1 id="title">コード進行</h1>
+          <button id="generate" class="btn primary" type="button">🎲 進行をつくる</button>
+        </div>
+        <ol id="chords" class="chords"></ol>
+        <p class="hint">コードをタップで単音試聴、🎲 でそのコードだけ同じ機能の別コードに差し替え</p>
+        <div class="actions">
+          <button id="play" class="btn" type="button">▶ 再生</button>
+          <label class="inline">MIDI
+            <select id="pattern">
+              <option value="block">白玉(全音符)</option>
+              <option value="pop">4分刻み</option>
+              <option value="arp">アルペジオ(Pro)</option>
+            </select>
+          </label>
+          <button id="midi" class="btn" type="button">⬇ MIDI</button>
+          <button id="save" class="btn" type="button">☆ 保存(Pro)</button>
+          <button id="share-x" class="btn" type="button">𝕏 でシェア</button>
+          <button id="share-img" class="btn" type="button">🖼 画像</button>
+          <button id="copy" class="btn" type="button">🔗 リンク</button>
+        </div>
+        <p id="toast" class="toast" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="saved-panel" class="panel" hidden>
+        <h2>保存した進行</h2>
+        <ul id="saved" class="saved"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>定番のコード進行</h2>
+        <p class="muted">クリックで読み込み。解説ページでは12キーすべてのコード表も見られます。</p>
+        <ul id="famous" class="famous"></ul>
+      </section>
+
+      <!-- 広告枠(AdSense 審査通過後に差し替え。Pro では非表示) -->
+      <aside id="ad" class="ad" aria-label="広告"></aside>
+
+      <section class="panel about">
+        <h2>ChordRoll の使い方</h2>
+        <ol>
+          <li>キー・ジャンル・雰囲気を選んで「進行をつくる」。気に入るまで何度でも振り直せます。</li>
+          <li>▶ 再生で試聴。気になるコードは 🎲 で1つだけ差し替え。</li>
+          <li>⬇ MIDI でダウンロードし、Cubase / Logic / FL Studio / Studio One / GarageBand などにドラッグ。コードとベースの2トラックに分かれています。</li>
+        </ol>
+        <h3>度数表記(IV・V・IIIm・VIm)について</h3>
+        <p>「IV」はキーの4番目の音を根音にしたコードです。キーCなら IV=F、V=G、IIIm=Em、VIm=Am。度数で覚えると、どのキーでも同じ進行を使い回せます。</p>
+        <h3>スパイスとは?</h3>
+        <p>数値を上げると、7thの付加・セカンダリードミナント(III7 など)・サブドミナントマイナー(IVm)などの「ひとクセある」置き換えが増えます。</p>
+      </section>
+    </main>
+
+    <dialog id="pro-dialog" class="dialog">
+      <form method="dialog">
+        <h2>ChordRoll Pro(買い切り ¥980)</h2>
+        <ul>
+          <li>Pro ジャンル: シティポップ / ジャズ / R&amp;B・ネオソウル / EDM / アニソン</li>
+          <li>8小節の進行</li>
+          <li>アルペジオでのMIDI書き出し</li>
+          <li>進行の保存(この端末)</li>
+          <li>広告なし</li>
+        </ul>
+        <p><a id="buy-link" class="btn primary" href="#" target="_blank" rel="noopener">購入ページへ</a></p>
+        <label>ライセンスキー
+          <input id="license" placeholder="CR-XXXX-XXXX-XXXX" autocomplete="off" />
+        </label>
+        <p id="pro-msg" class="muted"></p>
+        <div class="dialog-actions">
+          <button id="activate" class="btn primary" value="cancel" type="button">有効にする</button>
+          <button class="btn" value="cancel">閉じる</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="foot">
+      <p>© ChordRoll · 生成した進行・MIDIは商用含め自由に使えます · <a href="/progressions/">定番コード進行の一覧</a></p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

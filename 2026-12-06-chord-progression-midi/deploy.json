@@ -1,0 +1,1 @@
+{ "type": "pages", "name": "chordroll", "build": "npm run build", "output": "dist" }
