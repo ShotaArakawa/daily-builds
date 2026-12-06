@@ -18,7 +18,7 @@
 ## 手動で動かす
 - Actions →「Daily Video」→「Run workflow」
   - `date`: 日付(空欄なら今日)、`service`: キーを指定するとそのサービスで作り直す(例 `ext-it-quiz`)
-  - `service` に `all` → 全サービスぶん作って成果物(Artifacts)に置くプレビュー(リリースは作らない)
+  - `service` に `all` → 全サービスぶん作ってプレリリース `video-preview` に置くプレビュー(日付のリリースやメールには影響しない)
 - 手元: `cd promo && npm ci && VIDEO_DATE=2026-12-07 SERVICE=ext-it-quiz npx vite-node make.ts`(ffmpeg・Chromium・日本語フォントと、公開サイトへの接続が必要)
 
 ## ファイル

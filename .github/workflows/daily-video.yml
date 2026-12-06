@@ -53,7 +53,7 @@ jobs:
           D="${INPUT_DATE:-$(TZ=Asia/Tokyo date +%F)}"
           echo "D=$D" >> "$GITHUB_ENV"
           if [ "$INPUT_SERVICE" = "all" ]; then
-            # プレビュー: 全サービスぶん作って Actions の成果物に置く(リリースは作らない)
+            # プレビュー: 全サービスぶん作ってリリース video-preview に置く(日付のリリースは作らない)
             for k in $(npx vite-node list.ts); do
               VIDEO_DATE="$D" SERVICE="$k" OUT_DIR="out/$k" npx vite-node make.ts || echo "::warning::$k の動画作成に失敗"
               rm -rf "out/$k/tmp"
@@ -61,12 +61,19 @@ jobs:
           else
             VIDEO_DATE="$D" SERVICE="$INPUT_SERVICE" OUT_DIR=out npx vite-node make.ts
           fi
-      - name: プレビューを成果物に置く
+      - name: プレビューをリリース video-preview に置く
         if: github.event.inputs.service == 'all'
-        uses: actions/upload-artifact@v5
-        with:
-          name: promo-preview-${{ env.D }}
-          path: promo/out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=video-preview
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "紹介動画プレビュー(全サービス)" --notes "Daily Video の service=all で作った確認用。日々の配信とは別。" --prerelease --latest=false
+          for d in out/*/; do
+            k=$(basename "$d")
+            [ -f "$d/promo-$D.mp4" ] || continue
+            cp "$d/promo-$D.mp4" "out/$k.mp4"; cp "$d/post.json" "out/$k.post.json"
+            gh release upload "$TAG" "out/$k.mp4" "out/$k.post.json" --clobber
+          done
       - name: Releases に置く
         if: github.event.inputs.service != 'all'
         env:
