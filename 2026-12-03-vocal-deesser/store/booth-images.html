@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #15181d; --panel: #20252c; --panel2: #1a1e24; --mint: #7fd6c2; --mint-dim: rgba(127,214,194,.14);
+    --warn: #ff8a7a; --text: #e8edf2; --text2: rgba(232,237,242,.66); --text3: rgba(232,237,242,.4); --line: rgba(255,255,255,.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; font-family: 'Noto Sans CJK JP', sans-serif; color: var(--text); }
+  .slide {
+    width: 1200px; height: 1200px; position: relative; overflow: hidden;
+    background: radial-gradient(1200px 700px at 50% -10%, #1f2a2b 0%, var(--bg) 60%);
+    padding: 96px 96px;
+    display: flex; flex-direction: column;
+  }
+  .slide + .slide { margin-top: 20px; }
+  .brand { font-size: 30px; letter-spacing: .14em; color: var(--mint); font-weight: 500; }
+  .eyebrow { font-size: 26px; color: var(--text3); letter-spacing: .1em; margin-bottom: 20px; }
+  h1 { font-size: 92px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+  h2 { font-size: 68px; line-height: 1.2; font-weight: 700; }
+  .mint { color: var(--mint); }
+  .lead { font-size: 34px; line-height: 1.6; color: var(--text2); margin-top: 28px; }
+  .ui { display: block; image-rendering: auto; border-radius: 18px; box-shadow: 0 40px 120px rgba(0,0,0,.55), 0 0 0 1px var(--line); }
+  .badges { display: flex; gap: 16px; margin-top: auto; }
+  .badge { font-size: 28px; padding: 14px 26px; border-radius: 999px; border: 1.5px solid var(--line); color: var(--text2); }
+  .badge.on { border-color: var(--mint); color: var(--mint); background: var(--mint-dim); }
+  .foot { position: absolute; left: 96px; right: 96px; bottom: 64px; display: flex; justify-content: space-between; font-size: 24px; color: var(--text3); }
+
+  /* features */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 32px; margin-top: 64px; flex: 1; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 52px 48px; display:flex; flex-direction:column; justify-content:center; }
+  .card .num { font-size: 26px; color: var(--mint); letter-spacing: .1em; }
+  .card h3 { font-size: 46px; margin: 12px 0 14px; font-weight: 700; }
+  .card p { font-size: 30px; line-height: 1.6; color: var(--text2); }
+
+  /* steps */
+  .steps { margin-top: 64px; display: flex; flex-direction: column; gap: 32px; flex: 1; }
+  .step { flex: 1; display: flex; gap: 40px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 34px 40px; }
+  .step .n { flex: none; width: 104px; height: 104px; border-radius: 50%; background: var(--mint-dim); border: 2px solid var(--mint); color: var(--mint); font-size: 44px; font-weight: 700; display: grid; place-items: center; }
+  .step h3 { font-size: 46px; font-weight: 700; }
+  .step p { font-size: 31px; color: var(--text2); margin-top: 6px; line-height: 1.5; }
+  .key { color: var(--mint); font-weight: 700; }
+
+  /* compare */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 56px; font-size: 32px; }
+  th, td { padding: 26px 24px; border-bottom: 1px solid var(--line); text-align: center; }
+  th { font-size: 34px; font-weight: 700; }
+  td:first-child, th:first-child { text-align: left; color: var(--text2); }
+  .col-pro { background: var(--mint-dim); }
+  th.col-pro { color: var(--mint); border-radius: 20px 20px 0 0; }
+  tr:last-child td.col-pro { border-radius: 0 0 20px 20px; }
+  .yes { color: var(--mint); font-weight: 700; }
+  .no { color: var(--text3); }
+  .price { font-size: 44px; font-weight: 700; }
+  .price small { font-size: 26px; color: var(--text3); font-weight: 400; }
+
+  /* presets */
+  .chips { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 40px; }
+  .chip { font-size: 32px; padding: 20px 32px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+  .chip b { color: var(--mint); font-weight: 500; font-size: 24px; display: block; margin-bottom: 4px; letter-spacing: .06em; }
+  .env { margin-top: auto; display: grid; grid-template-columns: auto 1fr; gap: 18px 36px; font-size: 30px; background: var(--panel2); border: 1px solid var(--line); border-radius: 24px; padding: 40px 44px; }
+  .env dt { color: var(--text3); }
+</style>
+</head>
+<body>
+
+<!-- 1. Main -->
+<section class="slide" id="s1">
+  <div class="brand">SilkEss</div>
+  <h1 style="margin-top:28px">サ行の刺さりを、<br><span class="mint">ノブ4つ</span>で。</h1>
+  <p class="lead">歌ってみた・宅録・配信のための<br>ボーカル用ディエッサー</p>
+  <img class="ui" src="ui.png" style="width:900px; margin:52px auto 0;">
+  <div class="badges" style="margin-top:48px; justify-content:center">
+    <span class="badge on">無料版あり</span>
+    <span class="badge">Windows / VST3</span>
+    <span class="badge">レイテンシ 0</span>
+  </div>
+</section>
+
+<!-- 2. Features -->
+<section class="slide" id="s2">
+  <div class="eyebrow">FEATURES</div>
+  <h2>初めてでも、<br><span class="mint">迷わず</span>調整できる。</h2>
+  <div class="grid">
+    <div class="card"><div class="num">01</div><h3>Listen</h3><p>削っている帯域だけを聴いて、刺さる場所をすぐ見つけられる</p></div>
+    <div class="card"><div class="num">02</div><h3>GR メーター</h3><p>どれだけ削れているかが目で見えるので、効かせすぎを防げる</p></div>
+    <div class="card"><div class="num">03</div><h3>プリセット</h3><p>女性ボーカル・男性ボーカル・配信向けなど、選ぶだけで出発点に</p></div>
+    <div class="card"><div class="num">04</div><h3>レイテンシ 0</h3><p>録音中や配信中に挿しっぱなしでも、声が遅れない</p></div>
+  </div>
+</section>
+
+<!-- 3. How to -->
+<section class="slide" id="s3">
+  <div class="eyebrow">HOW TO USE</div>
+  <h2>使い方は、<span class="mint">3ステップ</span>。</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>Listen で探す</h3><p><span class="key">Listen</span> を押して <span class="key">FREQ</span> を回し、<br>「シャー」がいちばん大きく聴こえる所で止める</p></div></div>
+    <div class="step"><div class="n">2</div><div><h3>Threshold で効かせる</h3><p>Listen を戻し、<span class="key">THRESHOLD</span> を下げて<br>サ行のときだけ GR メーターが動く位置に</p></div></div>
+    <div class="step"><div class="n">3</div><div><h3>Range で上限を決める</h3><p><span class="key">RANGE</span> で削る量の上限を決めて、<br>声がこもらないように仕上げる</p></div></div>
+  </div>
+</section>
+
+<!-- 4. Free vs Pro -->
+<section class="slide" id="s4">
+  <div class="eyebrow">FREE / PRO</div>
+  <h2>まずは<span class="mint">無料版</span>で<br>お試しください。</h2>
+  <table>
+    <tr><th></th><th>Free</th><th class="col-pro">Pro</th></tr>
+    <tr><td>Listen・GR メーター</td><td class="yes">●</td><td class="col-pro yes">●</td></tr>
+    <tr><td>プリセット</td><td class="yes">●</td><td class="col-pro yes">●</td></tr>
+    <tr><td>Wide モード</td><td class="yes">●</td><td class="col-pro yes">●</td></tr>
+    <tr><td>Split モード<br><small style="font-size:24px;color:var(--text3)">高い帯域だけ下げて、こもりにくい</small></td><td class="no">−</td><td class="col-pro yes">●</td></tr>
+    <tr><td>Auto 検出<br><small style="font-size:24px;color:var(--text3)">歌の音量が変わっても効き方が一定</small></td><td class="no">−</td><td class="col-pro yes">●</td></tr>
+    <tr><td>価格</td><td class="price">0<small> 円</small></td><td class="col-pro price">800<small> 円〜</small></td></tr>
+  </table>
+  <p class="lead" style="font-size:26px;margin-top:32px">無料版と有料版は、同時にインストールできます。</p>
+</section>
+
+<!-- 5. Presets & environment -->
+<section class="slide" id="s5">
+  <div class="eyebrow">PRESETS &amp; SPEC</div>
+  <h2>選ぶだけで、<br><span class="mint">いい出発点</span>に。</h2>
+  <div class="chips">
+    <div class="chip"><b>FEMALE</b>女性ボーカル</div>
+    <div class="chip"><b>MALE</b>男性ボーカル</div>
+    <div class="chip"><b>GENTLE</b>配信・VTuber</div>
+    <div class="chip"><b>HARSH FIX</b>強い刺さりに</div>
+  </div>
+  <dl class="env">
+    <dt>対応 OS</dt><dd>Windows 10 / 11(64bit)</dd>
+    <dt>形式</dt><dd>VST3(VST3 対応の DAW で使えます)</dd>
+    <dt>チャンネル</dt><dd>モノラル / ステレオ</dd>
+    <dt>レイテンシ</dt><dd>0 サンプル</dd>
+    <dt>Mac</dt><dd>現在は未対応</dd>
+  </dl>
+</section>
+
+</body>
+</html>
