@@ -1,0 +1,63 @@
+# 毎朝「今日のコード進行」縦動画を作り、GitHub Releases(プレリリース)に置く。
+# 動画・カバー画像・投稿文(post.md)を添付し、リリース本文にも投稿文を入れる。
+# メール送信は Claude の予定タスクがこのリリースを読んで行う。
+name: Daily Video
+
+on:
+  schedule:
+    - cron: "17 21 * * *"   # 毎日 6:17 JST
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "日付 YYYY-MM-DD(空欄なら今日・日本時間)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-video
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 2026-12-06-chord-progression-midi
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 2026-12-06-chord-progression-midi/package-lock.json
+      - name: ffmpeg と日本語フォント
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-cjk
+      - name: 依存関係
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: 動画を作る
+        env:
+          INPUT_DATE: ${{ github.event.inputs.date }}
+        run: |
+          D="${INPUT_DATE:-$(TZ=Asia/Tokyo date +%F)}"
+          echo "D=$D" >> "$GITHUB_ENV"
+          VIDEO_DATE="$D" OUT_DIR=video-out npx vite-node scripts/make-video.ts
+      - name: Releases に置く
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="video-$D"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "今日のコード進行 $D" --notes-file video-out/post.md --prerelease --latest=false
+          else
+            gh release edit "$TAG" --notes-file video-out/post.md
+          fi
+          gh release upload "$TAG" video-out/chordroll-$D.mp4 video-out/chordroll-$D-cover.png video-out/post.md video-out/post.json --clobber
+          echo "### 今日のコード進行 $D" >> "$GITHUB_STEP_SUMMARY"
+          echo "$(gh release view "$TAG" --json url -q .url)" >> "$GITHUB_STEP_SUMMARY"
