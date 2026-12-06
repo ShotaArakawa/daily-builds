@@ -1,1 +1,115 @@
-{}
+{
+  "2026-12-02-track-credit-page": {
+    "kind": "web",
+    "url": "https://trackpage.arakawa-shota-769.workers.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/daily-builds/tree/main/2026-12-02-track-credit-page",
+    "portfolio": {
+      "slug": "trackpage",
+      "title": "TrackPage",
+      "color": "cyan",
+      "icon": "ti ti-link",
+      "thumbLabel": "TRACKPAGE",
+      "description": "新曲の配信リンクと参加クレジットを1ページにまとめるWebサービス。URLを貼るだけで配信サービスを自動判別し、スマホ表示をプレビューしながら作れる。",
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "Supabase",
+        "Cloudflare Workers"
+      ]
+    },
+    "firstDeployedAt": "2026-12-06T09:50:27+00:00"
+  },
+  "2026-12-06-chord-progression-midi": {
+    "kind": "web",
+    "url": "https://chordroll.pages.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/daily-builds/tree/main/2026-12-06-chord-progression-midi",
+    "portfolio": {
+      "slug": "chordroll",
+      "title": "ChordRoll",
+      "color": "amber",
+      "icon": "ti ti-piano",
+      "thumbLabel": "CHORDROLL",
+      "description": "キー・ジャンル・雰囲気を選ぶとコード進行を提案し、ブラウザで試聴してMIDIで書き出せるツール。サーバー不要でブラウザだけで動く。",
+      "tags": [
+        "TypeScript",
+        "Vite",
+        "Web Audio",
+        "MIDI"
+      ]
+    },
+    "firstDeployedAt": "2026-12-06T09:50:27+00:00"
+  },
+  "ext-invoice-maker": {
+    "kind": "web",
+    "url": "https://invoice-maker-5q3.pages.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/invoice-maker",
+    "portfolio": {
+      "slug": "invoice-maker"
+    },
+    "firstDeployedAt": "2026-12-06T09:50:27+00:00"
+  },
+  "ext-it-quiz": {
+    "kind": "web",
+    "url": "https://it-quiz-3ej.pages.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/it-quiz",
+    "portfolio": {
+      "slug": "it-quiz",
+      "title": "IT資格ドリル",
+      "color": "green",
+      "icon": "ti ti-school",
+      "thumbLabel": "IT QUIZ",
+      "description": "IT資格向けの4択問題演習アプリ。解いたらすぐ解説を表示し、間違えた問題は自動で復習リストへ。ブラウザだけで動く。",
+      "tags": [
+        "TypeScript",
+        "Vite"
+      ]
+    },
+    "firstDeployedAt": "2026-12-06T09:50:27+00:00"
+  },
+  "ext-ogp-generator": {
+    "kind": "web",
+    "url": "https://ogp-generator-90h.pages.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/ogp-generator",
+    "portfolio": {
+      "slug": "ogp-generator",
+      "title": "OGP画像メーカー",
+      "color": "amber",
+      "icon": "ti ti-photo-edit",
+      "thumbLabel": "OGP MAKER",
+      "description": "ブログやSNS用のOGP画像・サムネイルを、テンプレートからブラウザだけで作れるツール。",
+      "tags": [
+        "TypeScript",
+        "Vite",
+        "Canvas"
+      ]
+    },
+    "firstDeployedAt": "2026-12-06T09:50:27+00:00"
+  },
+  "ext-review-reply": {
+    "kind": "web",
+    "url": "https://review-reply-9qy.pages.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/review-reply",
+    "portfolio": {
+      "slug": "review-reply",
+      "title": "口コミ返信メーカー",
+      "color": "cyan",
+      "icon": "ti ti-message-reply",
+      "thumbLabel": "REVIEW REPLY",
+      "description": "Googleマップの口コミを貼るだけで、お店の口調に合わせた返信文の案を3つ作るツール。",
+      "tags": [
+        "TypeScript",
+        "Vite"
+      ]
+    },
+    "firstDeployedAt": "2026-12-06T09:50:27+00:00"
+  },
+  "ext-shift-image": {
+    "kind": "web",
+    "url": "https://shift-image.pages.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/shift-image",
+    "portfolio": {
+      "slug": "shift-image"
+    },
+    "firstDeployedAt": "2026-12-06T09:50:27+00:00"
+  }
+}
