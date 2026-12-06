@@ -15,6 +15,7 @@
       "Next.js",
       "Supabase",
       "Cloudflare Workers"
-    ]
+    ],
+    "category": "web"
   }
 }

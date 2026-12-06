@@ -27,6 +27,7 @@ def main(records_dir: str) -> None:
         prev = data.get(folder, {})
         data[folder] = {
             "kind": "web",
+            "type": rec.get("type"),
             "url": rec["url"],
             "githubUrl": github,
             "portfolio": rec.get("portfolio") or {"slug": rec.get("name", folder)},

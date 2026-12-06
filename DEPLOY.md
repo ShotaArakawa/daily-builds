@@ -65,6 +65,7 @@ Secrets が未設定のあいだは、Web のデプロイは警告を出して�
 "portfolio": { "slug": "chordroll", "title": "ChordRoll", "color": "amber", "icon": "ti ti-piano", "thumbLabel": "CHORDROLL", "description": "説明文", "tags": ["TypeScript", "Vite"] }
 ```
 
+- `category`(一覧の絞り込み用)は web(Webサービス)/ tool(ブラウザツール)/ plugin / android / automation
 - `color` は cyan / green / amber / violet / rose / blue。`icon` は Tabler Icons のクラス名(例: `ti ti-music`)
 
 ## VST の出品用素材セット

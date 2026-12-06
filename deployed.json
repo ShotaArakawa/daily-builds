@@ -1,6 +1,7 @@
 {
   "2026-12-02-track-credit-page": {
     "kind": "web",
+    "type": "workers",
     "url": "https://trackpage.arakawa-shota-769.workers.dev",
     "githubUrl": "https://github.com/ShotaArakawa/daily-builds/tree/main/2026-12-02-track-credit-page",
     "portfolio": {
@@ -15,12 +16,14 @@
         "Next.js",
         "Supabase",
         "Cloudflare Workers"
-      ]
+      ],
+      "category": "web"
     },
     "firstDeployedAt": "2026-12-06T09:50:27+00:00"
   },
   "2026-12-06-chord-progression-midi": {
     "kind": "web",
+    "type": "pages",
     "url": "https://chordroll.pages.dev",
     "githubUrl": "https://github.com/ShotaArakawa/daily-builds/tree/main/2026-12-06-chord-progression-midi",
     "portfolio": {
@@ -35,21 +38,25 @@
         "Vite",
         "Web Audio",
         "MIDI"
-      ]
+      ],
+      "category": "tool"
     },
     "firstDeployedAt": "2026-12-06T09:50:27+00:00"
   },
   "ext-invoice-maker": {
     "kind": "web",
+    "type": "pages",
     "url": "https://invoice-maker-5q3.pages.dev",
     "githubUrl": "https://github.com/ShotaArakawa/invoice-maker",
     "portfolio": {
-      "slug": "invoice-maker"
+      "slug": "invoice-maker",
+      "category": "tool"
     },
     "firstDeployedAt": "2026-12-06T09:50:27+00:00"
   },
   "ext-it-quiz": {
     "kind": "web",
+    "type": "pages",
     "url": "https://it-quiz-3ej.pages.dev",
     "githubUrl": "https://github.com/ShotaArakawa/it-quiz",
     "portfolio": {
@@ -62,12 +69,14 @@
       "tags": [
         "TypeScript",
         "Vite"
-      ]
+      ],
+      "category": "tool"
     },
     "firstDeployedAt": "2026-12-06T09:50:27+00:00"
   },
   "ext-ogp-generator": {
     "kind": "web",
+    "type": "pages",
     "url": "https://ogp-generator-90h.pages.dev",
     "githubUrl": "https://github.com/ShotaArakawa/ogp-generator",
     "portfolio": {
@@ -81,12 +90,14 @@
         "TypeScript",
         "Vite",
         "Canvas"
-      ]
+      ],
+      "category": "tool"
     },
     "firstDeployedAt": "2026-12-06T09:50:27+00:00"
   },
   "ext-review-reply": {
     "kind": "web",
+    "type": "pages",
     "url": "https://review-reply-9qy.pages.dev",
     "githubUrl": "https://github.com/ShotaArakawa/review-reply",
     "portfolio": {
@@ -99,16 +110,19 @@
       "tags": [
         "TypeScript",
         "Vite"
-      ]
+      ],
+      "category": "tool"
     },
     "firstDeployedAt": "2026-12-06T09:50:27+00:00"
   },
   "ext-shift-image": {
     "kind": "web",
+    "type": "pages",
     "url": "https://shift-image.pages.dev",
     "githubUrl": "https://github.com/ShotaArakawa/shift-image",
     "portfolio": {
-      "slug": "shift-image"
+      "slug": "shift-image",
+      "category": "tool"
     },
     "firstDeployedAt": "2026-12-06T09:50:27+00:00"
   }

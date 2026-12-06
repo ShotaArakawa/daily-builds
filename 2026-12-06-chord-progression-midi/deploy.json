@@ -15,6 +15,7 @@
       "Vite",
       "Web Audio",
       "MIDI"
-    ]
+    ],
+    "category": "tool"
   }
 }

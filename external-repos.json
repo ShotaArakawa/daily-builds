@@ -5,7 +5,8 @@
     "build": "npm run build",
     "output": "dist",
     "portfolio": {
-      "slug": "invoice-maker"
+      "slug": "invoice-maker",
+      "category": "tool"
     }
   },
   {
@@ -23,7 +24,8 @@
       "tags": [
         "TypeScript",
         "Vite"
-      ]
+      ],
+      "category": "tool"
     }
   },
   {
@@ -42,7 +44,8 @@
         "TypeScript",
         "Vite",
         "Canvas"
-      ]
+      ],
+      "category": "tool"
     }
   },
   {
@@ -60,7 +63,8 @@
       "tags": [
         "TypeScript",
         "Vite"
-      ]
+      ],
+      "category": "tool"
     }
   },
   {
@@ -69,7 +73,8 @@
     "build": "npm run build",
     "output": "dist",
     "portfolio": {
-      "slug": "shift-image"
+      "slug": "shift-image",
+      "category": "tool"
     }
   }
 ]
