@@ -2,5 +2,19 @@
   "type": "workers",
   "name": "trackpage",
   "build": "npx opennextjs-cloudflare build",
-  "deploy": "npx opennextjs-cloudflare deploy"
+  "deploy": "npx opennextjs-cloudflare deploy",
+  "portfolio": {
+    "slug": "trackpage",
+    "title": "TrackPage",
+    "color": "cyan",
+    "icon": "ti ti-link",
+    "thumbLabel": "TRACKPAGE",
+    "description": "新曲の配信リンクと参加クレジットを1ページにまとめるWebサービス。URLを貼るだけで配信サービスを自動判別し、スマホ表示をプレビューしながら作れる。",
+    "tags": [
+      "TypeScript",
+      "Next.js",
+      "Supabase",
+      "Cloudflare Workers"
+    ]
+  }
 }

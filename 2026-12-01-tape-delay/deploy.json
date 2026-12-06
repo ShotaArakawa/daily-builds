@@ -2,5 +2,20 @@
   "type": "vst",
   "target": "DriftDelay",
   "product": "DriftDelay Free",
-  "cmake_flags": "-DDRIFT_PRO=OFF -DDRIFT_BUILD_TESTS=OFF"
+  "cmake_flags": "-DDRIFT_PRO=OFF -DDRIFT_BUILD_TESTS=OFF",
+  "portfolio": {
+    "slug": "driftdelay",
+    "title": "DriftDelay",
+    "color": "violet",
+    "icon": "ti ti-repeat",
+    "thumbLabel": "DRIFTDELAY",
+    "description": "テープの揺れとサチュレーションが乗るステレオ/ピンポン・ディレイ(VST3)。少ないノブで迷わず音作りできる。",
+    "tags": [
+      "C++",
+      "JUCE",
+      "CMake",
+      "DSP",
+      "VST3"
+    ]
+  }
 }

@@ -1,7 +1,75 @@
 [
-  { "repo": "ShotaArakawa/invoice-maker", "name": "invoice-maker", "build": "npm run build", "output": "dist" },
-  { "repo": "ShotaArakawa/it-quiz", "name": "it-quiz", "build": "npm run build", "output": "dist" },
-  { "repo": "ShotaArakawa/ogp-generator", "name": "ogp-generator", "build": "npm run build", "output": "dist" },
-  { "repo": "ShotaArakawa/review-reply", "name": "review-reply", "build": "npm run build", "output": "dist" },
-  { "repo": "ShotaArakawa/shift-image", "name": "shift-image", "build": "npm run build", "output": "dist" }
+  {
+    "repo": "ShotaArakawa/invoice-maker",
+    "name": "invoice-maker",
+    "build": "npm run build",
+    "output": "dist",
+    "portfolio": {
+      "slug": "invoice-maker"
+    }
+  },
+  {
+    "repo": "ShotaArakawa/it-quiz",
+    "name": "it-quiz",
+    "build": "npm run build",
+    "output": "dist",
+    "portfolio": {
+      "slug": "it-quiz",
+      "title": "IT資格ドリル",
+      "color": "green",
+      "icon": "ti ti-school",
+      "thumbLabel": "IT QUIZ",
+      "description": "IT資格向けの4択問題演習アプリ。解いたらすぐ解説を表示し、間違えた問題は自動で復習リストへ。ブラウザだけで動く。",
+      "tags": [
+        "TypeScript",
+        "Vite"
+      ]
+    }
+  },
+  {
+    "repo": "ShotaArakawa/ogp-generator",
+    "name": "ogp-generator",
+    "build": "npm run build",
+    "output": "dist",
+    "portfolio": {
+      "slug": "ogp-generator",
+      "title": "OGP画像メーカー",
+      "color": "amber",
+      "icon": "ti ti-photo-edit",
+      "thumbLabel": "OGP MAKER",
+      "description": "ブログやSNS用のOGP画像・サムネイルを、テンプレートからブラウザだけで作れるツール。",
+      "tags": [
+        "TypeScript",
+        "Vite",
+        "Canvas"
+      ]
+    }
+  },
+  {
+    "repo": "ShotaArakawa/review-reply",
+    "name": "review-reply",
+    "build": "npm run build",
+    "output": "dist",
+    "portfolio": {
+      "slug": "review-reply",
+      "title": "口コミ返信メーカー",
+      "color": "cyan",
+      "icon": "ti ti-message-reply",
+      "thumbLabel": "REVIEW REPLY",
+      "description": "Googleマップの口コミを貼るだけで、お店の口調に合わせた返信文の案を3つ作るツール。",
+      "tags": [
+        "TypeScript",
+        "Vite"
+      ]
+    }
+  },
+  {
+    "repo": "ShotaArakawa/shift-image",
+    "name": "shift-image",
+    "build": "npm run build",
+    "output": "dist",
+    "portfolio": {
+      "slug": "shift-image"
+    }
+  }
 ]

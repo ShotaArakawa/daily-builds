@@ -102,6 +102,57 @@ jobs:
             echo "### ${{ matrix.app.folder }}"
             grep -oE 'https://[A-Za-z0-9.-]+\.(pages|workers)\.dev[^ ]*' deploy.log | sort -u || echo "(URLを取得できませんでした。ログを確認してください)"
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: 公開URLを記録用に保存
+        if: steps.secrets.outputs.ok == 'true'
+        env:
+          APP: ${{ toJSON(matrix.app) }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/record"
+          python3 - <<'PY'
+          import json, os, re
+          app = json.loads(os.environ["APP"])
+          log = open("deploy.log", encoding="utf-8", errors="ignore").read()
+          url = ""
+          if app["type"] == "pages":
+              hosts = re.findall(r"https://([A-Za-z0-9.-]+\.pages\.dev)", log)
+              if hosts:
+                  # デプロイごとのURL(xxxx.<project>.pages.dev)から本番URL(<project>.pages.dev)を取り出す
+                  url = "https://" + ".".join(hosts[0].split(".")[-3:])
+          else:
+              m = re.search(r"https://[A-Za-z0-9.-]+\.workers\.dev", log)
+              url = m.group(0) if m else ""
+          app["url"] = url
+          out = os.path.join(os.environ["RUNNER_TEMP"], "record", app["folder"] + ".json")
+          open(out, "w", encoding="utf-8").write(json.dumps(app, ensure_ascii=False))
+          print("url:", url)
+          PY
+      - uses: actions/upload-artifact@v5
+        if: steps.secrets.outputs.ok == 'true'
+        with:
+          name: record-${{ matrix.app.folder }}
+          path: ${{ runner.temp }}/record/*.json
+
+  record:
+    needs: web
+    if: always() && needs.web.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        continue-on-error: true
+        with:
+          pattern: record-*
+          path: records
+          merge-multiple: true
+      - name: deployed.json を更新して push
+        run: |
+          [ -d records ] || { echo "記録なし"; exit 0; }
+          python3 .github/scripts/record.py records
+          git add deployed.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "公開URLの記録を更新"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && exit 0; sleep 5; done
+          exit 1
 
   vst:
     needs: detect

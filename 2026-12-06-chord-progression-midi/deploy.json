@@ -1,1 +1,20 @@
-{ "type": "pages", "name": "chordroll", "build": "npm run build", "output": "dist" }
+{
+  "type": "pages",
+  "name": "chordroll",
+  "build": "npm run build",
+  "output": "dist",
+  "portfolio": {
+    "slug": "chordroll",
+    "title": "ChordRoll",
+    "color": "amber",
+    "icon": "ti ti-piano",
+    "thumbLabel": "CHORDROLL",
+    "description": "キー・ジャンル・雰囲気を選ぶとコード進行を提案し、ブラウザで試聴してMIDIで書き出せるツール。サーバー不要でブラウザだけで動く。",
+    "tags": [
+      "TypeScript",
+      "Vite",
+      "Web Audio",
+      "MIDI"
+    ]
+  }
+}

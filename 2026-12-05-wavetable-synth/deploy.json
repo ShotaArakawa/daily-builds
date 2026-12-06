@@ -2,5 +2,20 @@
   "type": "vst",
   "target": "PocketWave",
   "product": "PocketWave Free",
-  "cmake_flags": "-DPW_PRO=OFF -DPW_BUILD_TESTS=OFF"
+  "cmake_flags": "-DPW_PRO=OFF -DPW_BUILD_TESTS=OFF",
+  "portfolio": {
+    "slug": "pocketwave",
+    "title": "PocketWave",
+    "color": "blue",
+    "icon": "ti ti-wave-square",
+    "thumbLabel": "POCKETWAVE",
+    "description": "軽くて迷わないウェーブテーブル・シンセ(VST3)。POSITIONノブ1つで音色がモーフし、ノートPCでも低負荷で動く。",
+    "tags": [
+      "C++",
+      "JUCE",
+      "CMake",
+      "DSP",
+      "VST3"
+    ]
+  }
 }

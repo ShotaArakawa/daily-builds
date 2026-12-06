@@ -54,3 +54,19 @@ Secrets が未設定のあいだは、Web のデプロイは警告を出して�
 - `external-repos.json` を変更して push したときと、手動実行(フォルダ名にリポジトリ名を入れると1つだけ)でも動きます
 - 追加するときは `{ "repo": "ShotaArakawa/<リポジトリ名>", "name": "<Pagesのプロジェクト名>", "build": "npm run build", "output": "dist" }` を1行足す
 - Cloudflare 側で「Gitに接続」したプロジェクト(image-compress)とは名前を重ねないこと
+
+## ポートフォリオへの自動掲載
+
+- Web をデプロイすると、公開URLが `deployed.json` に記録されます(Actions が自動でコミット)
+- ポートフォリオサイト(shotaarakawa.github.io)が毎朝 6:13 にこれと、公開済み(下書きでない)VST リリースを読み、一覧に自動で追加します
+- 一覧に出す名前・説明・タグは、`deploy.json`(別リポジトリは `external-repos.json`)の `portfolio` に書きます
+
+```json
+"portfolio": { "slug": "chordroll", "title": "ChordRoll", "color": "amber", "icon": "ti ti-piano", "thumbLabel": "CHORDROLL", "description": "説明文", "tags": ["TypeScript", "Vite"] }
+```
+
+- `color` は cyan / green / amber / violet / rose / blue。`icon` は Tabler Icons のクラス名(例: `ti ti-music`)
+
+## VST の出品用素材セット
+
+VST のフォルダには `store/` を置き、BOOTH・itch.io・KVR にコピペで出品できる素材をまとめます(書き方は CLAUDE.md)。

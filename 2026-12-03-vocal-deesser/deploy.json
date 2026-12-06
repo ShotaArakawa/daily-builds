@@ -2,5 +2,20 @@
   "type": "vst",
   "target": "SilkEss",
   "product": "SilkEss Free",
-  "cmake_flags": "-DSILK_PRO=OFF -DSILK_BUILD_TESTS=OFF"
+  "cmake_flags": "-DSILK_PRO=OFF -DSILK_BUILD_TESTS=OFF",
+  "portfolio": {
+    "slug": "silkess",
+    "title": "SilkEss",
+    "color": "rose",
+    "icon": "ti ti-microphone",
+    "thumbLabel": "SILKESS",
+    "description": "歌ってみた・宅録ボーカル向けのディエッサー(VST3)。ノブ4つとプリセットでサ行の刺さりを抑え、削っている帯域を聴きながら調整できる。",
+    "tags": [
+      "C++",
+      "JUCE",
+      "CMake",
+      "DSP",
+      "VST3"
+    ]
+  }
 }

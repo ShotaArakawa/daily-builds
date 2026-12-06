@@ -10,7 +10,12 @@
   - Web: 静的に作れるものは Vite 等で `dist/` に出力し `type: pages`。サーバー処理が要る Next.js は OpenNext で `type: workers`。
   - VST: `type: vst`。無料版(Free)だけをビルドし、下書きリリースに置く。有料版は公開しない。
   - Web は `npm ci` とビルドが通ることを確認してから push する。
+  - `deploy.json` には `portfolio`(slug/title/color/icon/thumbLabel/description/tags)も書く。ポートフォリオサイトに自動掲載される。
+- VST は出品用素材セット `store/` も作る:
+  - `store/listing.md`: 商品名、キャッチコピー(30字以内)、短い説明(120字以内)、長い説明(機能・使いどころ・動作環境・無料版と有料版の違い)、価格案、タグ10個。BOOTH / itch.io / KVR それぞれに貼れるよう見出しを分ける
+  - `store/screenshot.png`: プラグイン画面のスクリーンショット(tools/plugin-snapshot 等で書き出す。撮れない場合は listing.md に撮り方を書く)
+  - 既存の VST で `store/` が無いものがあれば、その日の作業のあとに1件ずつ追加する
 - 可能ならビルド・テストで確認。できない場合はREADMEにその旨を書く。
 - 終わったら日報 `reports/YYYY-MM-DD.md` を `reports/TEMPLATE.md` の形式で書き、`REPORTS.md` の目印コメントのすぐ下にリンクを1行追加する(新しい順)。
-- `services-queue.md` と `LOG.md` も更新し、まとめて main に直接 push。
+- `services-queue.md` と `LOG.md` も更新し、まとめて main に直接 push(push 前に `git pull --rebase`。Actions が `deployed.json` を更新していることがある)。
 - 既存フォルダの削除・force push はしない。
