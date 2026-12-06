@@ -176,7 +176,12 @@ jobs:
         run: |
           SRC="build/${{ matrix.plugin.target }}_artefacts/Release/VST3/${{ matrix.plugin.product }}.vst3"
           NAME="$(echo '${{ matrix.plugin.product }}' | tr ' ' '-')-v${{ matrix.plugin.version }}-win-vst3.zip"
-          7z a "$NAME" "$SRC"
+          # zip の中身は「<名前>/<製品名>.vst3 + README.txt」だけにする
+          PKG="pkg/${NAME%.zip}"
+          mkdir -p "$PKG"
+          cp -r "$SRC" "$PKG/"
+          printf '%s\r\n' "${{ matrix.plugin.product }}(Windows 64bit / VST3)" "" "【インストール方法】" "1. このフォルダの「${{ matrix.plugin.product }}.vst3」を、次の場所にコピーしてください。" "   C:\\Program Files\\Common Files\\VST3" "2. DAW でプラグインを再スキャンしてください。" "" "不具合のご報告やご要望は、BOOTH のショップへのメッセージからお願いします。" "プラグイン本体の再配布はご遠慮ください。" > "$PKG/README.txt"
+          (cd pkg && 7z a "../$NAME" "${NAME%.zip}")
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v5
         with:
