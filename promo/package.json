@@ -1,0 +1,19 @@
+{
+  "name": "daily-promo-video",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "公開済みサービスを毎日1つ選んで紹介用の縦動画と投稿文を作る",
+  "scripts": {
+    "make": "vite-node make.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "playwright": "^1.63.0",
+    "typescript": "^5.9.3",
+    "vite-node": "^3.2.4",
+    "vitest": "^3.2.7"
+  }
+}

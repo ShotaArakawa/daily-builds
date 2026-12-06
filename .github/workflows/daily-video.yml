@@ -1,6 +1,6 @@
-# 毎朝「今日のコード進行」縦動画を作り、GitHub Releases(プレリリース)に置く。
-# 動画・カバー画像・投稿文(post.md)を添付し、リリース本文にも投稿文を入れる。
-# メール送信は Claude の予定タスクがこのリリースを読んで行う。
+# 毎朝、公開済みの Web サービス(deployed.json)から1つ選んで紹介用の縦動画を作り、GitHub Releases(プレリリース)に置く。
+# ChordRoll の日は「今日のコード進行」動画。動画・カバー画像・投稿文(post.md / post.json)を添付し、リリース本文にも投稿文を入れる。
+# メール送信は Claude の予定タスクがこのリリースを読んで行う。仕組みは promo/README.md
 name: Daily Video
 
 on:
@@ -10,6 +10,10 @@ on:
     inputs:
       date:
         description: "日付 YYYY-MM-DD(空欄なら今日・日本時間)"
+        required: false
+        default: ""
+      service:
+        description: "サービスを指定(deployed.json のキー。例: ext-it-quiz)。空欄なら日付で順番に選ぶ。all でプレビュー"
         required: false
         default: ""
 
@@ -25,14 +29,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: 2026-12-06-chord-progression-midi
+        working-directory: promo
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: 2026-12-06-chord-progression-midi/package-lock.json
+          cache-dependency-path: promo/package-lock.json
       - name: ffmpeg と日本語フォント
         run: |
           sudo apt-get update -q
@@ -44,20 +48,39 @@ jobs:
       - name: 動画を作る
         env:
           INPUT_DATE: ${{ github.event.inputs.date }}
+          INPUT_SERVICE: ${{ github.event.inputs.service }}
         run: |
           D="${INPUT_DATE:-$(TZ=Asia/Tokyo date +%F)}"
           echo "D=$D" >> "$GITHUB_ENV"
-          VIDEO_DATE="$D" OUT_DIR=video-out npx vite-node scripts/make-video.ts
+          if [ "$INPUT_SERVICE" = "all" ]; then
+            # プレビュー: 全サービスぶん作って Actions の成果物に置く(リリースは作らない)
+            for k in $(npx vite-node list.ts); do
+              VIDEO_DATE="$D" SERVICE="$k" OUT_DIR="out/$k" npx vite-node make.ts || echo "::warning::$k の動画作成に失敗"
+              rm -rf "out/$k/tmp"
+            done
+          else
+            VIDEO_DATE="$D" SERVICE="$INPUT_SERVICE" OUT_DIR=out npx vite-node make.ts
+          fi
+      - name: プレビューを成果物に置く
+        if: github.event.inputs.service == 'all'
+        uses: actions/upload-artifact@v5
+        with:
+          name: promo-preview-${{ env.D }}
+          path: promo/out
       - name: Releases に置く
+        if: github.event.inputs.service != 'all'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="video-$D"
+          TITLE="今日の紹介動画 $D: $(cat out/title.txt)"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --title "今日のコード進行 $D" --notes-file video-out/post.md --prerelease --latest=false
+            gh release create "$TAG" --title "$TITLE" --notes-file out/post.md --prerelease --latest=false
           else
-            gh release edit "$TAG" --notes-file video-out/post.md
+            gh release edit "$TAG" --title "$TITLE" --notes-file out/post.md
+            # 別サービスで作り直した場合に古い添付が残らないようにする
+            for a in $(gh release view "$TAG" --json assets -q '.assets[].name'); do gh release delete-asset "$TAG" "$a" -y; done
           fi
-          gh release upload "$TAG" video-out/chordroll-$D.mp4 video-out/chordroll-$D-cover.png video-out/post.md video-out/post.json --clobber
-          echo "### 今日のコード進行 $D" >> "$GITHUB_STEP_SUMMARY"
-          echo "$(gh release view "$TAG" --json url -q .url)" >> "$GITHUB_STEP_SUMMARY"
+          gh release upload "$TAG" "out/promo-$D.mp4" "out/promo-$D-cover.png" out/post.md out/post.json --clobber
+          echo "### $TITLE" >> "$GITHUB_STEP_SUMMARY"
+          gh release view "$TAG" --json url -q .url >> "$GITHUB_STEP_SUMMARY"

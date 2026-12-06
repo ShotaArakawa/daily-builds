@@ -59,14 +59,9 @@ npm run build   # dist/ に出力
 - Playwright(Chromium)で E2E: 生成・キー変更・🎲差し替え・再生ハイライト・MIDI ダウンロード(MThd 確認)・Pro ゲート→キーで解除・8小節・定番進行の読み込み・シェア画像・共有URLの再現・解説ページ(12キー表/CTA)・スマホ幅で横はみ出しなし、コンソールエラー0
 - 音の聴感チェックと、実際の DAW への MIDI 読み込みは未確認(クラウド環境のため)
 
-## 毎日のショート動画(X / TikTok / YouTube ショート用)
-- `.github/workflows/daily-video.yml` が毎朝 6:17(日本時間)に「今日のコード進行」縦動画(1080×1920 MP4・約15〜30秒)を作り、GitHub Releases にプレリリース `video-YYYY-MM-DD` として置く
-- 添付: 動画 `chordroll-YYYY-MM-DD.mp4`、カバー画像、投稿文 `post.md` / `post.json`(X・TikTok・YouTube のタイトルと説明)。リリース本文にも投稿文が入る
-- 内容は日付から決まる(3日に1回は定番進行の紹介、それ以外はジャンル×雰囲気を順番に生成)。投稿文の URL を開くとその進行がそのまま鳴る
-- 仕組み: `src/video/plan.ts`(内容と投稿文)、`src/video/synth.ts`(音声をWAVで合成)、`src/video/frame.ts`(画面のHTML)、`scripts/make-video.ts`(Playwrightでコマ画像→ffmpegでMP4)
-- 手元で作る: `VIDEO_DATE=2026-12-07 OUT_DIR=video-out npx vite-node scripts/make-video.ts`(ffmpeg と Chromium が必要)
-- 手動で作り直す: Actions →「Daily Video」→「Run workflow」に日付を入れる
-- メール: Claude の予定タスクが毎朝 7 時台にリリースを読み、URL と投稿文を Gmail に送る
+## 毎日のショート動画
+- 公開済みサービスを毎日1つ紹介する仕組み(`promo/`)の中で、ChordRoll の日は「今日のコード進行」縦動画を作る
+- 動画の中身と投稿文は `src/video/`(plan.ts=内容と投稿文、synth.ts=音声合成、frame.ts=画面)。詳しくは [`promo/README.md`](../promo/README.md)
 
 ## 公開までのTODO
 - [ ] Cloudflare の Secrets 登録 → Deploy 実行、`https://chordroll.pages.dev` を確認

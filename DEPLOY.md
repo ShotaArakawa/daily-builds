@@ -71,3 +71,9 @@ Secrets が未設定のあいだは、Web のデプロイは警告を出して�
 ## VST の出品用素材セット
 
 VST のフォルダには `store/` を置き、BOOTH・itch.io・KVR にコピペで出品できる素材をまとめます(書き方は CLAUDE.md)。
+
+## 毎日の紹介動画
+
+- 毎朝 6:17 に「Daily Video」ワークフローが、`deployed.json` の Web サービスから1つを順番に選んで紹介用の縦動画を作り、Releases にプレリリース `video-YYYY-MM-DD` として置きます(7:13 にメールで届く)
+- 動画の文言は `promo/services.json` で整えられます。詳しくは [`promo/README.md`](promo/README.md)
+
