@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   title: { default: "TrackPage — 楽曲の配信リンク&クレジットを1ページに", template: "%s | TrackPage" },
   description:
     "歌ってみた・ボカロP・インディーバンド向け。Spotify / Apple Music / YouTube / ニコニコのリンクと参加クレジットを1ページにまとめて、X・YouTube概要欄で共有。登録不要・無料。",
+  // Google Search Console 所有権確認
+  verification: { google: "-lHcUMWGAdwAL045_fJX9FEM2SLfyYRQtVfioaiGpP0" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
