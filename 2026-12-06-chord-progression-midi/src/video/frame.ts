@@ -21,6 +21,7 @@ export function frameHtml(plan: VideoPlan): string {
   const nameSize = rows <= 2 ? 118 : rows === 3 ? 92 : 76;
   const degSize = rows <= 2 ? 44 : 36;
   const [, m, d] = plan.date.split('-').map(Number);
+  const meta = `${plan.label} · キー${plan.keyName} · ${plan.tempo}BPM`;
   const cards = plan.names
     .map(
       (name, i) => `<div class="card" data-i="${i}">
@@ -56,7 +57,7 @@ body.end .main{display:none}body.end .outro{display:flex}
   <div class="hook">${plan.hookLines
     .map((l, i) => `<div style="font-size:${fitSize(l, 840, i === 0 ? 64 : 88)}px${i === 0 ? ';color:#f5d76e' : ''}">${esc(l)}</div>`)
     .join('')}</div>
-  <div class="meta">${esc(plan.label)} · キー${esc(plan.keyName)} · ${plan.tempo}BPM</div>
+  <div class="meta" style="font-size:${fitSize(meta, 840, 38)}px">${esc(meta)}</div>
   <div class="grid">${cards}</div>
   <div class="track"></div>
   <div class="cta">試聴&amp;MIDI無料 ▶ <b>chordroll.pages.dev</b></div>
