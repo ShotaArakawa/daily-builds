@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EarDrill</string>
+    <string name="tagline">5 minutes a day: intervals &amp; chords by ear</string>
+    <string name="streak_label">Streak (days)</string>
+    <string name="today_label">Today</string>
+    <string name="accuracy_label">7-day accuracy</string>
+    <string name="best_label">Best streak</string>
+    <string name="total_label">Answers</string>
+    <string name="today_progress">%1$d/%2$d</string>
+    <string name="start_today">Start today\'s set (%s)</string>
+    <string name="start_again">One more set (%s)</string>
+    <string name="courses">Courses</string>
+    <string name="stats">Progress &amp; weak spots</string>
+    <string name="back">‹ Back</string>
+    <string name="not_tried">New</string>
+    <string name="badge_advanced">Advanced</string>
+    <string name="badge_locked">Pro</string>
+    <string name="pro_coming_soon">Advanced courses unlock is coming soon</string>
+
+    <string name="course_int_intro">Intervals: basics</string>
+    <string name="course_int_intro_desc">M3 / P4 / P5 / octave, ascending</string>
+    <string name="course_int_all">Intervals: all</string>
+    <string name="course_int_all_desc">All 12 intervals, ascending and descending</string>
+    <string name="course_int_harm">Intervals: harmonic</string>
+    <string name="course_int_harm_desc">All 12 intervals played together</string>
+    <string name="course_chord_mm">Chords: major or minor</string>
+    <string name="course_chord_mm_desc">Arpeggio, then the chord</string>
+    <string name="course_chord_tri">Chords: triads</string>
+    <string name="course_chord_tri_desc">Major / minor / dim / aug / sus4</string>
+    <string name="course_chord_7th">Chords: sevenths</string>
+    <string name="course_chord_7th_desc">maj7 / 7 / m7 / m7(b5) / dim7</string>
+
+    <string name="question_progress">Question %1$d / %2$d</string>
+    <string name="replay">▶ Listen again</string>
+    <string name="listen_and_answer">Listen and choose the answer</string>
+    <string name="correct">Correct!</string>
+    <string name="wrong">Not quite. The answer was %s</string>
+    <string name="compare">▶ Hear what %s sounds like</string>
+    <string name="next">Next</string>
+    <string name="see_result">See result</string>
+    <string name="result_score">%1$d / %2$d</string>
+    <string name="result_streak">🔥 %d-day streak</string>
+    <string name="result_missed">Review:</string>
+    <string name="share">Share result</string>
+    <string name="again">One more set</string>
+    <string name="home">Home</string>
+    <string name="stat_value">%1$s (%2$d)</string>
+    <string name="weak_mark">%s  ⚠ weak spot</string>
+</resources>

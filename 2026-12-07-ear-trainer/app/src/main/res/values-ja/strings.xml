@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EarDrill</string>
+    <string name="tagline">1日5分、インターバルとコードを耳で当てる音感トレーニング</string>
+    <string name="streak_label">連続日数</string>
+    <string name="today_label">今日</string>
+    <string name="accuracy_label">7日間の正答率</string>
+    <string name="best_label">最長連続</string>
+    <string name="total_label">累計解答</string>
+    <string name="today_progress">%1$d/%2$d</string>
+    <string name="start_today">今日の1セットを始める(%s)</string>
+    <string name="start_again">もう1セット(%s)</string>
+    <string name="courses">コース</string>
+    <string name="stats">記録と苦手</string>
+    <string name="back">‹ 戻る</string>
+    <string name="not_tried">未挑戦</string>
+    <string name="badge_advanced">上級</string>
+    <string name="badge_locked">Pro</string>
+    <string name="pro_coming_soon">上級コースの解放は近日対応予定です</string>
+
+    <string name="course_int_intro">インターバル入門</string>
+    <string name="course_int_intro_desc">長3度・完全4度・完全5度・オクターブ(上行)</string>
+    <string name="course_int_all">インターバル全部</string>
+    <string name="course_int_all_desc">12種類すべて、上行と下行</string>
+    <string name="course_int_harm">インターバル同時(和声的)</string>
+    <string name="course_int_harm_desc">12種類を2音同時に鳴らす</string>
+    <string name="course_chord_mm">コード: メジャーかマイナーか</string>
+    <string name="course_chord_mm_desc">分散和音→和音の順に鳴らす</string>
+    <string name="course_chord_tri">コード: 三和音</string>
+    <string name="course_chord_tri_desc">メジャー/マイナー/dim/aug/sus4</string>
+    <string name="course_chord_7th">コード: セブンス</string>
+    <string name="course_chord_7th_desc">M7 / 7 / m7 / m7(b5) / dim7</string>
+
+    <string name="question_progress">%1$d / %2$d 問目</string>
+    <string name="replay">▶ もう一度聴く</string>
+    <string name="listen_and_answer">聴いて答えを選んでください</string>
+    <string name="correct">正解!</string>
+    <string name="wrong">不正解… 正解は「%s」</string>
+    <string name="compare">▶ 「%s」だとこう聴こえる</string>
+    <string name="next">次へ</string>
+    <string name="see_result">結果を見る</string>
+    <string name="result_score">%1$d / %2$d</string>
+    <string name="result_streak">🔥 %d日連続</string>
+    <string name="result_missed">復習:</string>
+    <string name="share">結果をシェア</string>
+    <string name="again">もう1セット</string>
+    <string name="home">ホームへ</string>
+    <string name="stat_value">%1$s(%2$d回)</string>
+    <string name="weak_mark">%s ⚠ 苦手</string>
+</resources>
