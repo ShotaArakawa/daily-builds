@@ -1,0 +1,7 @@
+[
+  { "repo": "ShotaArakawa/invoice-maker", "name": "invoice-maker", "build": "npm run build", "output": "dist" },
+  { "repo": "ShotaArakawa/it-quiz", "name": "it-quiz", "build": "npm run build", "output": "dist" },
+  { "repo": "ShotaArakawa/ogp-generator", "name": "ogp-generator", "build": "npm run build", "output": "dist" },
+  { "repo": "ShotaArakawa/review-reply", "name": "review-reply", "build": "npm run build", "output": "dist" },
+  { "repo": "ShotaArakawa/shift-image", "name": "shift-image", "build": "npm run build", "output": "dist" }
+]

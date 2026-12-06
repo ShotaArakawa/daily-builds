@@ -45,3 +45,12 @@ Actions タブの「Deploy」→「Run workflow」から、フォルダ名を指
 5. Actions タブ →「Deploy」→「Run workflow」(フォルダ名は空欄)で全部デプロイ
 
 Secrets が未設定のあいだは、Web のデプロイは警告を出してスキップされます(VST のビルドは動きます)。
+
+## 別リポジトリのツールもまとめてデプロイ
+
+`external-repos.json` に書いたリポジトリ(daily-builds の外で作った静的ツール)も、同じ仕組みで Cloudflare Pages に公開します。
+
+- 毎日 5:43(日本時間)に、各リポジトリの最新の main をビルドして再デプロイ
+- `external-repos.json` を変更して push したときと、手動実行(フォルダ名にリポジトリ名を入れると1つだけ)でも動きます
+- 追加するときは `{ "repo": "ShotaArakawa/<リポジトリ名>", "name": "<Pagesのプロジェクト名>", "build": "npm run build", "output": "dist" }` を1行足す
+- Cloudflare 側で「Gitに接続」したプロジェクト(image-compress)とは名前を重ねないこと

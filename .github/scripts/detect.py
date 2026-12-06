@@ -18,6 +18,30 @@ def all_targets() -> list[str]:
     return sorted(p.parent.name for p in ROOT.glob("*/deploy.json"))
 
 
+def external_targets() -> list[dict]:
+    path = ROOT / "external-repos.json"
+    if not path.exists():
+        return []
+    items = json.loads(path.read_text(encoding="utf-8"))
+    for item in items:
+        item["type"] = "pages"
+        item["folder"] = "ext-" + item["name"]
+    return items
+
+
+def changed_paths(before: str, sha: str) -> set[str] | None:
+    if not before or before == ZERO:
+        return None
+    try:
+        out = subprocess.run(
+            ["git", "diff", "--name-only", before, sha],
+            check=True, capture_output=True, text=True,
+        ).stdout
+    except subprocess.CalledProcessError:
+        return None
+    return set(out.splitlines())
+
+
 def changed_folders(before: str, sha: str) -> set[str] | None:
     if not before or before == ZERO:
         return None  # 初回 push などは全部対象
@@ -39,17 +63,25 @@ def cmake_version(folder: str) -> str:
 
 def main() -> None:
     targets = all_targets()
+    externals = external_targets()
     event = os.environ.get("EVENT", "")
-    if event == "workflow_dispatch":
+    if event == "schedule":
+        # 毎日の定期実行: 別リポジトリのツールだけを最新の main で更新する
+        targets = []
+    elif event == "workflow_dispatch":
         wanted = os.environ.get("INPUT_FOLDER", "").strip()
         if wanted:
             targets = [t for t in targets if t == wanted]
+            externals = [e for e in externals if wanted in (e["name"], e["repo"], e["folder"])]
     else:
+        paths = changed_paths(os.environ.get("BEFORE", ""), os.environ.get("SHA", ""))
+        if paths is not None and "external-repos.json" not in paths:
+            externals = []
         changed = changed_folders(os.environ.get("BEFORE", ""), os.environ.get("SHA", ""))
         if changed is not None:
             targets = [t for t in targets if t in changed]
 
-    web, vst = [], []
+    web, vst = list(externals), []
     for folder in targets:
         cfg = json.loads((ROOT / folder / "deploy.json").read_text(encoding="utf-8"))
         cfg["folder"] = folder

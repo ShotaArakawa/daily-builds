@@ -1,11 +1,13 @@
 # deploy.json があるフォルダを自動で公開する。
-# - Web(type: pages / workers): Cloudflare にデプロイ(Secrets に CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID が必要。無ければスキップ)
+# - Web(type: pages / workers): Cloudflare にデプロイ。external-repos.json に書いた別リポジトリも Pages にデプロイ(Secrets に CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID が必要。無ければスキップ)
 # - VST(type: vst): Windows で無料版 VST3 をビルドし、下書きリリースに zip を置く(公開は手動で確認してから)
 name: Deploy
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "43 20 * * *"   # 毎日 5:43 JST。別リポジトリのツールを最新の main で再デプロイ
   workflow_dispatch:
     inputs:
       folder:
@@ -64,7 +66,12 @@ jobs:
           fi
         working-directory: .
       - uses: actions/checkout@v5
-        if: steps.secrets.outputs.ok == 'true'
+        if: steps.secrets.outputs.ok == 'true' && !matrix.app.repo
+      - uses: actions/checkout@v5
+        if: steps.secrets.outputs.ok == 'true' && matrix.app.repo
+        with:
+          repository: ${{ matrix.app.repo }}
+          path: ${{ matrix.app.folder }}
       - uses: actions/setup-node@v5
         if: steps.secrets.outputs.ok == 'true'
         with:
