@@ -1,0 +1,16 @@
+{
+  "type": "vst",
+  "target": "HazeFi",
+  "product": "HazeFi Free",
+  "cmake_flags": "-DHAZE_PRO=OFF -DHAZE_BUILD_TESTS=OFF",
+  "portfolio": {
+    "slug": "hazefi",
+    "title": "HazeFi",
+    "color": "amber",
+    "icon": "ti ti-vinyl",
+    "thumbLabel": "HAZEFI",
+    "description": "ノブ1つでビットクラッシュ・サンプルレート低下・こもり・テープの揺れ・レコードノイズをまとめてかける Lo-fi エフェクト(VST3)。",
+    "tags": ["C++", "JUCE", "CMake", "DSP", "VST3"],
+    "category": "plugin"
+  }
+}

@@ -10,3 +10,4 @@
 | 2026-12-05 | VST | PocketWave 軽量ウェーブテーブル・シンセ(`2026-12-05-wavetable-synth/`) | Linuxでビルド(Pro/Free)・DSPテスト20件・UI表示確認、8音×ユニゾン4でCPU約2% | Windowsビルド&DAWで演奏・プリセット調整、次回はWeb「コード進行ジェネレーター」 |
 | 2026-12-06 | Web | ChordRoll コード進行メーカー&MIDI書き出し(`2026-12-06-chord-progression-midi/`) | npm ci・ビルド・テスト29件・Playwright E2E成功、deploy.json(pages: chordroll)配置 | Cloudflare Secrets登録で公開&試聴調整、次回はAndroid「音感トレーナー」 |
 | 2026-12-07 | Android | EarDrill 音感トレーナー(`2026-12-07-ear-trainer/`)+DriftDelay の出品素材 `store/listing.md` | coreテスト28件成功、スタブでの全Javaコンパイル確認、Androidビルドは未実施(SDK取得不可) | Android Studioでビルド&実機で音色確認、次回はVST「ワンノブLo-fiエフェクト」 |
+| 2026-12-08 | VST | HazeFi ワンノブLo-fiエフェクト(`2026-12-08-lofi-one-knob/`)+SilkEss の出品素材 `store/listing.md` | Linuxでビルド(Pro/Free)・DSPテスト22件・UI表示確認 | Windowsビルド&DAWで聴感調整、次回はキューに新案3件を追加(Web/Android) |
