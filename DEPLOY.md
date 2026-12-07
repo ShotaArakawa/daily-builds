@@ -55,6 +55,42 @@ Secrets が未設定のあいだは、Web のデプロイは警告を出して�
 - 追加するときは `{ "repo": "ShotaArakawa/<リポジトリ名>", "name": "<Pagesのプロジェクト名>", "build": "npm run build", "output": "dist" }` を1行足す
 - Cloudflare 側で「Gitに接続」したプロジェクト(image-compress)とは名前を重ねないこと
 
+## Google Search Console への自動登録
+
+Web をデプロイすると、そのまま Search Console に登録してサイトマップまで送信します(Pages / Workers / 別リポジトリのツール全部)。
+
+1. ビルド前に、所有権確認用のファイル(`google〜.html`)を `public/` に自動で置く(リポジトリにはコミットされません)
+2. デプロイ後に、所有権の確認 → 自分の Google アカウントをオーナーに追加 → プロパティ追加 → `sitemap.xml` 送信
+3. 結果は Actions の実行結果ページ(Summary)に「Search Console: 〜」として出ます。失敗してもデプロイ自体は止まりません
+
+`sitemap.xml` が無いサイトは、登録だけしてサイトマップ送信はスキップします。Web を作るときは `public/robots.txt` と `public/sitemap.xml` を置いてください(Next.js は `app/robots.ts` / `app/sitemap.ts`)。
+
+### 最初に一度だけやること(Shota・10〜15分)
+
+**Google Cloud 側**
+
+1. https://console.cloud.google.com/ を開き、上部のプロジェクト選択 →「新しいプロジェクト」。名前は `daily-builds-gsc` など何でもよい(請求先の設定は不要)
+2. 左メニュー「API とサービス」→「ライブラリ」で次の2つを検索して、それぞれ「有効にする」
+   - **Google Search Console API**
+   - **Site Verification API**
+3. 「IAM と管理」→「サービス アカウント」→「サービス アカウントを作成」。名前は `gsc-bot` など。ロールの付与は不要なので「完了」まで進める
+4. 作ったサービスアカウントを開き「鍵」タブ →「鍵を追加」→「新しい鍵を作成」→「JSON」。JSON ファイルがダウンロードされる
+
+**GitHub 側(daily-builds リポジトリ)**
+
+5. 「Settings → Secrets and variables → Actions」の **Secrets** タブ →「New repository secret」
+   - Name: `GOOGLE_SA_KEY` / Secret: 4 の JSON ファイルの中身を全部そのまま貼る
+6. 同じ画面の **Variables** タブ →「New repository variable」
+   - Name: `GSC_OWNER_EMAIL` / Value: Search Console を見る自分の Google アカウントのメールアドレス
+7. 4 でダウンロードした JSON ファイルは PC から削除する(鍵は GitHub にだけ置く)
+8. 動作確認: Actions →「Deploy」→「Run workflow」で、フォルダ名に1つ(例 `2026-12-06-chord-progression-midi`)を入れて実行 → Summary に「所有権の確認: OK」「サイトマップ送信: OK」が出れば完了
+
+### 補足
+
+- 自動登録したサイトが自分の Search Console の一覧に出てこないときは、Search Console で「プロパティを追加」→ URL プレフィックスにそのURLを入れる。オーナー登録済みなので、その場で自動確認されます
+- 毎朝 5:43 の再デプロイでも同じ処理が走りますが、登録済みなら何も変わりません(サイトマップの再送信だけ)
+- 鍵を作り直したときは `GOOGLE_SA_KEY` を上書きするだけでよい
+
 ## ポートフォリオへの自動掲載
 
 - Web をデプロイすると、公開URLが `deployed.json` に記録されます(Actions が自動でコミット)

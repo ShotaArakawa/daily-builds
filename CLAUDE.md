@@ -10,6 +10,7 @@
   - Web: 静的に作れるものは Vite 等で `dist/` に出力し `type: pages`。サーバー処理が要る Next.js は OpenNext で `type: workers`。
   - VST: `type: vst`。無料版(Free)だけをビルドし、下書きリリースに置く。有料版は公開しない。
   - Web は `npm ci` とビルドが通ることを確認してから push する。
+  - Web には検索エンジン向けに `public/robots.txt` と `public/sitemap.xml`(Next.js は `app/robots.ts` / `app/sitemap.ts`)を置く。デプロイ後に Search Console への登録とサイトマップ送信が自動で行われる(`DEPLOY.md`)。
   - `deploy.json` には `portfolio`(slug/title/category/color/icon/thumbLabel/description/tags。category は web/tool/plugin/android/automation)も書く。ポートフォリオサイトに自動掲載される。
 - VST は出品用素材セット `store/` も作る:
   - `store/listing.md`: 商品名、キャッチコピー(30字以内)、短い説明(120字以内)、長い説明(機能・使いどころ・動作環境・無料版と有料版の違い)、価格案、タグ10個。BOOTH / itch.io / KVR それぞれに貼れるよう見出しを分ける

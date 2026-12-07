@@ -54,6 +54,9 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Search Console 自動登録(未設定ならスキップ。手順は DEPLOY.md)
+      GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+      GSC_OWNER_EMAIL: ${{ vars.GSC_OWNER_EMAIL }}
     steps:
       - name: Secrets の確認
         id: secrets
@@ -72,6 +75,12 @@ jobs:
         with:
           repository: ${{ matrix.app.repo }}
           path: ${{ matrix.app.folder }}
+      - name: 共通スクリプトを取得
+        if: steps.secrets.outputs.ok == 'true'
+        uses: actions/checkout@v5
+        with:
+          path: _ci
+          sparse-checkout: .github/scripts
       - uses: actions/setup-node@v5
         if: steps.secrets.outputs.ok == 'true'
         with:
@@ -81,6 +90,10 @@ jobs:
       - name: 依存関係のインストール
         if: steps.secrets.outputs.ok == 'true'
         run: npm ci
+      - name: Search Console の確認用ファイルを置く
+        if: steps.secrets.outputs.ok == 'true' && env.GOOGLE_SA_KEY != ''
+        continue-on-error: true
+        run: node "$GITHUB_WORKSPACE/_ci/.github/scripts/gsc.mjs" token public
       - name: ビルド
         if: steps.secrets.outputs.ok == 'true'
         run: ${{ matrix.app.build }}
@@ -103,6 +116,7 @@ jobs:
             grep -oE 'https://[A-Za-z0-9.-]+\.(pages|workers)\.dev[^ ]*' deploy.log | sort -u || echo "(URLを取得できませんでした。ログを確認してください)"
           } >> "$GITHUB_STEP_SUMMARY"
       - name: 公開URLを記録用に保存
+        id: rec
         if: steps.secrets.outputs.ok == 'true'
         env:
           APP: ${{ toJSON(matrix.app) }}
@@ -124,8 +138,13 @@ jobs:
           app["url"] = url
           out = os.path.join(os.environ["RUNNER_TEMP"], "record", app["folder"] + ".json")
           open(out, "w", encoding="utf-8").write(json.dumps(app, ensure_ascii=False))
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"url={url}\n")
           print("url:", url)
           PY
+      - name: Search Console に登録してサイトマップを送信
+        if: steps.secrets.outputs.ok == 'true' && env.GOOGLE_SA_KEY != '' && steps.rec.outputs.url != ''
+        continue-on-error: true
+        run: node "$GITHUB_WORKSPACE/_ci/.github/scripts/gsc.mjs" register "${{ steps.rec.outputs.url }}"
       - uses: actions/upload-artifact@v5
         if: steps.secrets.outputs.ok == 'true'
         with:
