@@ -4,6 +4,7 @@
 各日報は `reports/YYYY-MM-DD.md` に保存されます。
 
 <!-- 新しい日報はこの行のすぐ下に追加 -->
+- [2026-12-09 Setori セトリメーカー(Web)](reports/2026-12-09.md)
 - [2026-12-08 HazeFi ワンノブLo-fiエフェクト(VST)](reports/2026-12-08.md)
 - [2026-12-07 EarDrill 音感トレーナー(Android)](reports/2026-12-07.md)
 - [2026-12-06 ChordRoll コード進行メーカー&MIDI書き出し(Web)](reports/2026-12-06.md)

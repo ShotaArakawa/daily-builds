@@ -11,3 +11,4 @@
 | 2026-12-06 | Web | ChordRoll コード進行メーカー&MIDI書き出し(`2026-12-06-chord-progression-midi/`) | npm ci・ビルド・テスト29件・Playwright E2E成功、deploy.json(pages: chordroll)配置 | Cloudflare Secrets登録で公開&試聴調整、次回はAndroid「音感トレーナー」 |
 | 2026-12-07 | Android | EarDrill 音感トレーナー(`2026-12-07-ear-trainer/`)+DriftDelay の出品素材 `store/listing.md` | coreテスト28件成功、スタブでの全Javaコンパイル確認、Androidビルドは未実施(SDK取得不可) | Android Studioでビルド&実機で音色確認、次回はVST「ワンノブLo-fiエフェクト」 |
 | 2026-12-08 | VST | HazeFi ワンノブLo-fiエフェクト(`2026-12-08-lofi-one-knob/`)+SilkEss の出品素材 `store/listing.md` | Linuxでビルド(Pro/Free)・DSPテスト22件・UI表示確認 | Windowsビルド&DAWで聴感調整、次回はキューに新案3件を追加(Web/Android) |
+| 2026-12-09 | Web | Setori セトリメーカー(`2026-12-09-setlist-maker/`)+キューに新案3件(Web/Android/VST) | npm ci・ビルド・テスト31件・Playwright E2E成功、deploy.json(pages: setori)配置 | 公開確認&実機で足元セトリ印刷、次回はAndroid「声の音域チェッカー」 |

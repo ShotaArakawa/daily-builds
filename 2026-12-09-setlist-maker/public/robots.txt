@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://setori.pages.dev/sitemap.xml

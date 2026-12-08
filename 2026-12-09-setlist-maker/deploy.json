@@ -1,0 +1,16 @@
+{
+  "type": "pages",
+  "name": "setori",
+  "build": "npm run build",
+  "output": "dist",
+  "portfolio": {
+    "slug": "setori",
+    "title": "Setori セトリメーカー",
+    "category": "tool",
+    "color": "rose",
+    "icon": "ti ti-list-numbers",
+    "thumbLabel": "SETORI",
+    "description": "ライブのセトリを作って持ち時間を自動計算。ステージ足元用の大きな文字で印刷、SNS用のセトリ画像、配信アーカイブ用のYouTubeチャプターまでブラウザだけで作れる。",
+    "tags": ["TypeScript", "Vite", "Canvas"]
+  }
+}
