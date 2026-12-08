@@ -125,5 +125,26 @@
       "category": "tool"
     },
     "firstDeployedAt": "2026-12-06T09:50:27+00:00"
+  },
+  "2026-12-09-setlist-maker": {
+    "kind": "web",
+    "type": "pages",
+    "url": "https://setori.pages.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/daily-builds/tree/main/2026-12-09-setlist-maker",
+    "portfolio": {
+      "slug": "setori",
+      "title": "Setori セトリメーカー",
+      "category": "tool",
+      "color": "rose",
+      "icon": "ti ti-list-numbers",
+      "thumbLabel": "SETORI",
+      "description": "ライブのセトリを作って持ち時間を自動計算。ステージ足元用の大きな文字で印刷、SNS用のセトリ画像、配信アーカイブ用のYouTubeチャプターまでブラウザだけで作れる。",
+      "tags": [
+        "TypeScript",
+        "Vite",
+        "Canvas"
+      ]
+    },
+    "firstDeployedAt": "2026-12-08T18:27:26+00:00"
   }
 }
