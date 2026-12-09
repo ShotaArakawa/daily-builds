@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/page">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textColor="@color/text"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+                <TextView style="@style/Label" android:text="@string/tagline" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/open_history"
+                style="@style/SecondaryButton"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:text="@string/history" />
+        </LinearLayout>
+
+        <!-- いまの音 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap"
+            android:background="@drawable/bg_card"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/note_big"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text"
+                android:textSize="64sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/note_detail"
+                style="@style/Label"
+                android:layout_marginBottom="10dp" />
+
+            <ProgressBar
+                android:id="@+id/hold_bar"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:max="100"
+                android:progressDrawable="@drawable/progress_bar" />
+
+            <TextView
+                style="@style/Label"
+                android:layout_marginTop="4dp"
+                android:text="@string/hold_label"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <com.shotaarakawa.voxrange.ui.RangeBarView
+            android:id="@+id/range_bar"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="@dimen/gap"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp" />
+
+        <!-- 最低音 / 最高音 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView style="@style/Label" android:text="@string/lowest" />
+                    <TextView android:id="@+id/low_value" style="@style/StatValue" android:textSize="20sp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView style="@style/Label" android:text="@string/highest" />
+                    <TextView android:id="@+id/high_value" style="@style/StatValue" android:textSize="20sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/span_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/text"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/voice_type"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/pro"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/hint"
+            style="@style/Label"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/gap"
+            android:lineSpacingExtra="3dp" />
+
+        <Button
+            android:id="@+id/toggle"
+            style="@style/PrimaryButton"
+            android:layout_marginTop="@dimen/gap"
+            android:text="@string/start" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/reset"
+                style="@style/SecondaryButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginRight="5dp"
+                android:text="@string/reset" />
+            <Button
+                android:id="@+id/share"
+                style="@style/SecondaryButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginLeft="5dp"
+                android:text="@string/share" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/open_key"
+            style="@style/SecondaryButton"
+            android:layout_marginTop="10dp"
+            android:text="@string/open_key" />
+
+        <LinearLayout
+            android:id="@+id/ad_slot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <FrameLayout
+                android:id="@+id/ad_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Label"
+            android:layout_marginTop="16dp"
+            android:text="@string/privacy_note"
+            android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>
