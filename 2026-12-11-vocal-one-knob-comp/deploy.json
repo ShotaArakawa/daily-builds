@@ -1,0 +1,16 @@
+{
+  "type": "vst",
+  "target": "MaeVox",
+  "product": "MaeVox Free",
+  "cmake_flags": "-DMAEVOX_PRO=OFF -DMAEVOX_BUILD_TESTS=OFF",
+  "portfolio": {
+    "slug": "maevox",
+    "title": "MaeVox",
+    "color": "rose",
+    "icon": "ti ti-microphone-2",
+    "thumbLabel": "MAEVOX",
+    "description": "ノブ1つでコンプ・自動音量補正・明るさ補正が連動し、ボーカルがオケの前に出るワンノブ・コンプ(VST3)。",
+    "tags": ["C++", "JUCE", "CMake", "DSP", "VST3"],
+    "category": "plugin"
+  }
+}
