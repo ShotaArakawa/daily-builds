@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://keytempo.pages.dev/sitemap.xml
