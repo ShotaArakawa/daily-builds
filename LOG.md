@@ -14,3 +14,4 @@
 | 2026-12-09 | Web | Setori セトリメーカー(`2026-12-09-setlist-maker/`)+キューに新案3件(Web/Android/VST) | npm ci・ビルド・テスト31件・Playwright E2E成功、deploy.json(pages: setori)配置 | 公開確認&実機で足元セトリ印刷、次回はAndroid「声の音域チェッカー」 |
 | 2026-12-10 | Android | VoxRange 声の音域チェッカー(`2026-12-10-vocal-range/`) | coreテスト36件成功(合成歌声の通しテスト含む)、スタブでの全Javaコンパイル確認、Androidビルドは未実施(SDK取得不可) | Android Studioで実機ビルド&男女の声で検出調整、次回はVST「ボーカル用ワンノブ・コンプ」 |
 | 2026-12-11 | VST | MaeVox ボーカル用ワンノブ・コンプ(`2026-12-11-vocal-one-knob-comp/`)+PocketWave の出品素材 `store/listing.md` | Linuxでビルド(Pro/Free)・DSPテスト23件・UI表示確認 | Windowsビルド&歌声で PUSH カーブ調整、次回はキューに新案3件を追加(Web/Android から) |
+| 2026-12-12 | Web | KeyTempo 曲の BPM・キー判定(`2026-12-12-bpm-key-finder/`)+キューに新案3件(Web/Android/VST) | npm ci・ビルド・テスト42件(24キー判定・BPM精度)・Playwright E2E成功、deploy.json(pages: keytempo)配置 | 実曲での精度確認&公開確認、次回はAndroid「ライブ物販レジ」 |

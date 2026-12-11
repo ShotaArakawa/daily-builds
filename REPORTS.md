@@ -4,6 +4,7 @@
 各日報は `reports/YYYY-MM-DD.md` に保存されます。
 
 <!-- 新しい日報はこの行のすぐ下に追加 -->
+- [2026-12-12 KeyTempo 曲のBPM・キー判定(Web)](reports/2026-12-12.md)
 - [2026-12-11 MaeVox ボーカル用ワンノブ・コンプ(VST)](reports/2026-12-11.md)
 - [2026-12-10 VoxRange 声の音域チェッカー(Android)](reports/2026-12-10.md)
 - [2026-12-09 Setori セトリメーカー(Web)](reports/2026-12-09.md)

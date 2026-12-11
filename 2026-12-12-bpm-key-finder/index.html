@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BPM・キー判定 KeyTempo|曲のテンポと調を音源ファイルから無料で調べる</title>
+    <meta name="description" content="曲のBPM(テンポ)とキー(調)を、音源ファイルをドロップするだけで判定する無料ツール。mp3・wav・m4a対応。クリック音を重ねて確認、Camelot表記、カラオケのキー変更表、タップテンポつき。音源はアップロードされずブラウザ内で解析します。" />
+    <link rel="canonical" href="https://keytempo.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KeyTempo — 曲のBPM・キー判定" />
+    <meta property="og:description" content="音源をドロップするだけで BPM とキーがわかる。アップロード不要・ブラウザで完結する無料ツール" />
+    <meta property="og:url" content="https://keytempo.pages.dev/" />
+    <meta property="og:image" content="https://keytempo.pages.dev/ogp.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0e1316" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"KeyTempo","alternateName":"BPM・キー判定","url":"https://keytempo.pages.dev/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="/"><span class="logo-mark">♪</span> KeyTempo</a>
+      <span class="tagline">曲のBPM・キー判定</span>
+      <button id="pro-btn" class="pro-badge" type="button">Pro</button>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>曲の <em>BPM</em> と <em>キー</em> を、ドロップするだけで判定</h1>
+        <p class="lead">mp3 / wav / m4a / flac など。<b>音源はアップロードされず、ブラウザの中だけで解析</b>します。</p>
+      </section>
+
+      <label id="drop" class="drop" tabindex="0">
+        <input id="file" type="file" accept="audio/*,video/mp4,.m4a,.flac,.ogg,.opus,.aac" multiple hidden />
+        <span class="drop-icon" aria-hidden="true">⤓</span>
+        <span class="drop-main">ここに音源をドラッグ&ドロップ</span>
+        <span class="drop-sub">またはタップしてファイルを選ぶ(無料版は一度に3曲まで)</span>
+      </label>
+
+      <div id="bulk" class="bulk" hidden>
+        <span id="bulk-count"></span>
+        <button id="btn-copy-all" type="button">結果をまとめてコピー</button>
+        <button id="btn-csv" type="button">CSV で書き出し <span class="pro-tag">Pro</span></button>
+        <button id="btn-clear" type="button">クリア</button>
+      </div>
+
+      <section id="results" class="results" aria-live="polite"></section>
+
+      <section class="tap card" aria-labelledby="tap-h">
+        <h2 id="tap-h">タップで BPM を測る</h2>
+        <p class="muted">音源ファイルがない曲は、曲に合わせてボタンを叩いてください(スペースキーでも OK)。8回以上で安定します。</p>
+        <div class="tap-row">
+          <button id="tap-btn" class="tap-btn" type="button">TAP</button>
+          <div>
+            <div class="tap-bpm"><span id="tap-bpm">—</span> <small>BPM</small></div>
+            <div class="muted" id="tap-count">0 回</div>
+            <button id="tap-reset" type="button" class="link">リセット</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="about">
+        <h2>KeyTempo でできること</h2>
+        <ul>
+          <li><b>BPM 判定</b>: 0.1 単位で表示。半分・倍に出たときは「÷2」「×2」で切り替え</li>
+          <li><b>クリック音で確認</b>: 判定した BPM の拍に合わせてクリックを重ねて再生。ずれていないか耳で確かめられます</li>
+          <li><b>キー判定</b>: 「E♭メジャー(変ホ長調)」と DJ 向けの Camelot 表記(5B など)。2〜4番目の候補も表示</li>
+          <li><b>カラオケのキー変更表</b>: −6〜+6 にしたときのキーを一覧</li>
+          <li><b>チューニング推定</b>: A=440Hz からずれている曲は A=442Hz のように表示</li>
+          <li><b>Pro</b>: 何曲でもまとめて解析、CSV 書き出し、BPM の範囲指定(¥600 買い切り)</li>
+        </ul>
+        <h2>使い方のガイド</h2>
+        <ul>
+          <li><a href="/guide/bpm-how-to/">曲のBPMの調べ方(タップ・音源・耳で測る)</a></li>
+          <li><a href="/guide/key-how-to/">曲のキーの調べ方(耳コピ・カラオケ・歌ってみた)</a></li>
+          <li><a href="/guide/camelot/">キャメロット表の見方と 24 キー対応表</a></li>
+        </ul>
+        <h2>よくある質問</h2>
+        <details><summary>音源はどこかに送られますか?</summary><p>送られません。ファイルの読み込みから解析まで、すべてお使いのブラウザの中で行います。</p></details>
+        <details><summary>判定はどのくらい正確ですか?</summary><p>テンポが一定でドラムがはっきりした曲ほど正確です。BPM は半分・倍に、キーは平行調(C メジャーと A マイナーなど)に間違えることがあるので、候補とクリック音で確かめてください。テンポが途中で変わる曲や転調する曲は、いちばん長い部分の値が出ます。</p></details>
+        <details><summary>YouTube や Spotify の曲は調べられますか?</summary><p>音源ファイルが必要です。ファイルがない曲は、上の「タップで BPM を測る」をお使いください。</p></details>
+      </section>
+    </main>
+
+    <dialog id="pro-dialog" class="dialog">
+      <form method="dialog">
+        <h2>KeyTempo Pro(¥600 買い切り)</h2>
+        <ul>
+          <li>何曲でもまとめて解析(無料版は一度に3曲)</li>
+          <li>結果を CSV で書き出し(Excel・Rekordbox 等の整理に)</li>
+          <li>BPM の範囲を指定(例: 85〜170)して半分・倍の取り違えを防ぐ</li>
+        </ul>
+        <p><a id="pro-buy" href="https://booth.pm/" target="_blank" rel="noopener">BOOTH で購入する</a>と、ライセンスキーが届きます。</p>
+        <label class="field">ライセンスキー<input id="pro-key" placeholder="KT-XXXX-XXXX-XXXX" autocomplete="off" /></label>
+        <p id="pro-msg" class="muted"></p>
+        <div class="range" id="range-box" hidden>
+          <label class="field">BPM の範囲 <span><input id="range-min" type="number" min="40" max="250" value="60" /> 〜 <input id="range-max" type="number" min="40" max="250" value="200" /></span></label>
+        </div>
+        <menu>
+          <button id="pro-activate" type="button" class="primary">有効にする</button>
+          <button value="close">閉じる</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <footer class="foot">© KeyTempo · <a href="/guide/">ガイド</a> · 解析はすべてブラウザ内で行われます</footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "type": "pages",
+  "name": "keytempo",
+  "build": "npm run build",
+  "output": "dist",
+  "portfolio": {
+    "slug": "keytempo",
+    "title": "KeyTempo BPM・キー判定",
+    "category": "tool",
+    "color": "cyan",
+    "icon": "ti ti-wave-sine",
+    "thumbLabel": "KEYTEMPO",
+    "description": "音源ファイルをドロップするだけで曲のBPMとキーを判定するツール。クリック音を重ねて確認、Camelot表記、カラオケのキー変更表、タップテンポつき。解析はすべてブラウザ内。",
+    "tags": ["TypeScript", "Vite", "Web Audio", "DSP"]
+  }
+}
