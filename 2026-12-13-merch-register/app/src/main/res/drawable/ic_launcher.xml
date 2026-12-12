@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 仮アイコン(レジ+Tシャツ)。公開前に adaptive icon に差し替える -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#14161C" android:pathData="M0,0h108v108h-108z" />
+    <!-- レジ本体 -->
+    <path android:fillColor="#FFC24B" android:pathData="M22,58h64v28h-64z" />
+    <path android:fillColor="#1F232D" android:pathData="M30,64h10v6h-10z M44,64h10v6h-10z M58,64h10v6h-10z M30,74h10v6h-10z M44,74h10v6h-10z M58,74h10v6h-10z" />
+    <path android:fillColor="#59D99A" android:pathData="M72,64h8v16h-8z" />
+    <!-- Tシャツ -->
+    <path android:fillColor="#F4F5F7" android:pathData="M44,20 L38,22 L28,30 L33,38 L38,35 L38,52 L70,52 L70,35 L75,38 L80,30 L70,22 L64,20 C62,25 58,27 54,27 C50,27 46,25 44,20 Z" />
+</vector>

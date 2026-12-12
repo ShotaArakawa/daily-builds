@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v0.1 は日本語のみ(画面の文言はコード内)。英語対応は公開後の TODO -->
+    <string name="app_name">物販レジ</string>
+</resources>
