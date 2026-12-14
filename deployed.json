@@ -168,5 +168,27 @@
       ]
     },
     "firstDeployedAt": "2026-12-14T03:58:43+00:00"
+  },
+  "2026-12-15-mix-ab-compare": {
+    "kind": "web",
+    "type": "pages",
+    "url": "https://kurabe-b8t.pages.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/daily-builds/tree/main/2026-12-15-mix-ab-compare",
+    "portfolio": {
+      "slug": "kurabe",
+      "title": "Kurabe MIX聴き比べ",
+      "category": "tool",
+      "color": "violet",
+      "icon": "ti ti-arrows-exchange",
+      "thumbLabel": "KURABE",
+      "description": "MIX違い・マスタリング前後・リファレンス曲を、音量(LUFS)を自動でそろえて瞬時に切り替えて聴き比べるツール。頭合わせの自動補正、ループ再生、ブラインドテストつき。音源はブラウザ内で処理。",
+      "tags": [
+        "TypeScript",
+        "Vite",
+        "Web Audio",
+        "DSP"
+      ]
+    },
+    "firstDeployedAt": "2026-12-14T18:26:31+00:00"
   }
 }
