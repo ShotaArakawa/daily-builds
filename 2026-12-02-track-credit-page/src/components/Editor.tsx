@@ -11,6 +11,7 @@ import {
 } from "@/lib/page-data";
 import { detectPlatform } from "@/lib/platforms";
 import { TrackPageView } from "./TrackPageView";
+import { track } from "@/lib/track";
 
 const ROLE_PRESETS = ["Vocal", "Music", "Lyrics", "Arrange", "Mix", "Mastering", "Illust", "Movie", "Guitar", "Bass", "Drums"];
 const DRAFT_KEY = "trackpage:draft";
@@ -69,6 +70,7 @@ export function Editor() {
     const origin = location.origin;
     if (!storage) {
       setResult({ url: `${origin}/p?d=${encodePage(clean)}` });
+      track("page_publish");
       return;
     }
     setBusy(true);
@@ -83,6 +85,7 @@ export function Editor() {
         setErrors(j.errors ?? [`保存に失敗しました(${j.error ?? res.status})`]);
         return;
       }
+      track(editing ? "page_update" : "page_publish");
       const key = editing?.key ?? j.editKey;
       setEditing({ slug: j.slug, key });
       setResult({
@@ -100,6 +103,7 @@ export function Editor() {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
+      track("url_copy");
     } catch {}
   }
 

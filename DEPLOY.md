@@ -104,6 +104,27 @@ Web をデプロイすると、そのまま Search Console に登録してサイ
 - `category`(一覧の絞り込み用)は web(Webサービス)/ tool(ブラウザツール)/ plugin / android / automation
 - `color` は cyan / green / amber / violet / rose / blue。`icon` は Tabler Icons のクラス名(例: `ti ti-music`)
 
+## アクセス解析(service-metrics)
+
+公開中の Web サービスのアクセス数・利用者数と、VST のダウンロード数は、非公開リポジトリ [ShotaArakawa/service-metrics](https://github.com/ShotaArakawa/service-metrics) のダッシュボード(Cloudflare Access で Shota だけが見られる)で確認します。Cookie を使わず、IP アドレスも保存しない匿名の計測です。
+
+- Variables に `METRICS_URL`(例: `https://svc-collect.arakawa-shota-769.workers.dev`)があるときだけ、Deploy がビルド後の `dist/**/*.html` の `</head>` の直前に `<script defer src="$METRICS_URL/m.js"></script>` を差し込みます(`type: pages` と、`external-repos.json` の別リポジトリ)。未設定なら何もしません
+- Next.js(`type: workers`)はビルド時の `NEXT_PUBLIC_METRICS_URL`(Deploy が `METRICS_URL` から渡す)があればレイアウトでスクリプトを読み込みます(TrackPage の `src/app/layout.tsx` を参照)
+- 計測対象のサイトは `deployed.json` から毎時自動で登録されます。載っていないサイトからのイベントは捨てられます
+- **利用イベント**: アプリの「書き出した」「作成した」などの操作で次を呼ぶと、ダッシュボードの「利用者」「利用回数」に数えられます。名前は英小文字・数字・`_`(40文字まで)
+
+```ts
+// 計測スクリプトが無い環境(ローカル・未設定)では何もしない
+(window as unknown as { svc?: (n: string) => void }).svc?.("midi_export");
+```
+
+| アプリ | 利用イベント |
+|---|---|
+| TrackPage | `page_publish`(ページ公開)/ `page_update`(更新)/ `url_copy`(公開URLのコピー) |
+| ChordRoll | `midi_export`(MIDI 書き出し)/ `preview_play`(試聴) |
+| Setori | `print`(印刷)/ `image_export`(画像保存)/ `chapters_copy`(チャプターのコピー) |
+| KeyTempo | `analyze_done`(解析完了) |
+
 ## VST の出品用素材セット
 
 VST のフォルダには `store/` を置き、BOOTH・itch.io・KVR にコピペで出品できる素材をまとめます(書き方は CLAUDE.md)。

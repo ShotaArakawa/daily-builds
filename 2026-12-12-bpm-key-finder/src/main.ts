@@ -8,6 +8,15 @@ import { activate, FREE_BATCH_LIMIT, isPro } from './pro';
 import { TapTempo } from './tap';
 import AnalyzerWorker from './worker?worker';
 
+// 利用イベントを service-metrics に送る(計測スクリプトが無い環境では何もしない)
+function track(name: string) {
+  try {
+    (window as unknown as { svc?: (n: string) => void }).svc?.(name);
+  } catch {
+    /* 計測の失敗はアプリに影響させない */
+  }
+}
+
 const SITE = 'https://keytempo.pages.dev';
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -81,6 +90,7 @@ async function process(item: Item, file: File) {
     item.analysis = await runWorker(item.id, pcm, tempoOptions());
     item.bpm = item.analysis.tempo?.bpm ?? null;
     item.status = 'done';
+    track('analyze_done');
     releaseOldBuffers();
   } catch (e) {
     item.status = 'error';

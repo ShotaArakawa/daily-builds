@@ -8,6 +8,15 @@ import { drawShareImage } from './shareImage';
 import { decodeState, encodeState } from './state';
 import { KEY_NAMES, chordName, parseProgression, progressionToText, romanLabel, type Step } from './theory';
 
+// 利用イベントを service-metrics に送る(計測スクリプトが無い環境では何もしない)
+function track(name: string) {
+  try {
+    (window as unknown as { svc?: (n: string) => void }).svc?.(name);
+  } catch {
+    /* 計測の失敗はアプリに影響させない */
+  }
+}
+
 // 販売ページ(BOOTH / Gumroad 等)のURLを入れる
 const BUY_URL = 'https://booth.pm/';
 const SITE = 'https://chordroll.pages.dev/';
@@ -251,6 +260,7 @@ function bind() {
     } else {
       player.play(() => state.steps, () => state.key, () => state.tempo);
       $('play').textContent = '■ 停止';
+      track('preview_play');
     }
   });
 
@@ -259,6 +269,7 @@ function bind() {
     if (pattern === 'arp' && !requirePro('アルペジオ書き出し')) return;
     const bytes = buildMidi(state.steps, { key: state.key, tempo: state.tempo, pattern, loops: 2 });
     downloadBlob(new Blob([bytes as BlobPart], { type: 'audio/midi' }), `${fileBase()}.mid`);
+    track('midi_export');
     toast('MIDIをダウンロードしました(2周ぶん)');
   });
 

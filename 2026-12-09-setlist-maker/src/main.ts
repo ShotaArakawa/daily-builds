@@ -21,6 +21,15 @@ import {
 } from './setlist';
 import { decodeSetlist, encodeSetlist } from './state';
 
+// 利用イベントを service-metrics に送る(計測スクリプトが無い環境では何もしない)
+function track(name: string) {
+  try {
+    (window as unknown as { svc?: (n: string) => void }).svc?.(name);
+  } catch {
+    /* 計測の失敗はアプリに影響させない */
+  }
+}
+
 const SITE = 'https://setori.pages.dev';
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -327,6 +336,7 @@ $('btn-png').addEventListener('click', () => {
   a.download = fileName('png');
   a.href = canvas.toDataURL('image/png');
   a.click();
+  track('image_export');
   toast('画像を保存しました');
 });
 
@@ -350,11 +360,15 @@ $('btn-x').addEventListener('click', async () => {
 
 $('btn-print').addEventListener('click', () => {
   $('print-sheet').innerHTML = buildPrintSheet(sl, printOpts(), 'print');
+  track('print');
   window.print();
 });
 
 $('btn-copy-text').addEventListener('click', () => copy($<HTMLTextAreaElement>('text-out').value, 'テキストをコピーしました'));
-$('btn-copy-ch').addEventListener('click', () => copy($<HTMLTextAreaElement>('chapters-out').value, 'チャプターをコピーしました'));
+$('btn-copy-ch').addEventListener('click', () => {
+  track('chapters_copy');
+  copy($<HTMLTextAreaElement>('chapters-out').value, 'チャプターをコピーしました');
+});
 
 // ---- ツールバー ----
 function load(next: Setlist, id: string) {

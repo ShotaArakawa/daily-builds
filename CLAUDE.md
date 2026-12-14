@@ -12,6 +12,7 @@
   - Web は `npm ci` とビルドが通ることを確認してから push する。
   - Web には検索エンジン向けに `public/robots.txt` と `public/sitemap.xml`(Next.js は `app/robots.ts` / `app/sitemap.ts`)を置く。デプロイ後に Search Console への登録とサイトマップ送信が自動で行われる(`DEPLOY.md`)。
   - `deploy.json` には `portfolio`(slug/title/category/color/icon/thumbLabel/description/tags。category は web/tool/plugin/android/automation)も書く。ポートフォリオサイトに自動掲載される。
+  - Web には利用イベントを1〜3個入れる(そのサービスで「使った」と言える操作。例: 書き出し・作成・解析完了)。`(window as unknown as { svc?: (n: string) => void }).svc?.("名前")`、名前は英小文字・数字・`_`。計測スクリプトは Deploy が自動で差し込む(`DEPLOY.md` の「アクセス解析」)。README にイベント名を書く
 - VST は出品用素材セット `store/` も作る:
   - `store/listing.md`: 商品名、キャッチコピー(30字以内)、短い説明(120字以内)、長い説明(機能・使いどころ・動作環境・無料版と有料版の違い)、価格案、タグ10個。BOOTH / itch.io / KVR それぞれに貼れるよう見出しを分ける
   - `store/screenshot.png`: プラグイン画面のスクリーンショット(tools/plugin-snapshot 等で書き出す。撮れない場合は listing.md に撮り方を書く)

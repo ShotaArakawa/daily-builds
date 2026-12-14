@@ -57,6 +57,9 @@ jobs:
       # Search Console 自動登録(未設定ならスキップ。手順は DEPLOY.md)
       GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
       GSC_OWNER_EMAIL: ${{ vars.GSC_OWNER_EMAIL }}
+      # アクセス解析(service-metrics)。未設定なら計測スクリプトを入れない(手順は DEPLOY.md)
+      METRICS_URL: ${{ vars.METRICS_URL }}
+      NEXT_PUBLIC_METRICS_URL: ${{ vars.METRICS_URL }}
     steps:
       - name: Secrets の確認
         id: secrets
@@ -97,6 +100,11 @@ jobs:
       - name: ビルド
         if: steps.secrets.outputs.ok == 'true'
         run: ${{ matrix.app.build }}
+      - name: 計測スクリプトを差し込む
+        if: steps.secrets.outputs.ok == 'true' && matrix.app.type == 'pages' && env.METRICS_URL != ''
+        env:
+          OUTPUT: ${{ matrix.app.output }}
+        run: python3 "$GITHUB_WORKSPACE/_ci/.github/scripts/inject_metrics.py" "$OUTPUT" "$METRICS_URL"
       - name: Cloudflare Pages へデプロイ
         if: steps.secrets.outputs.ok == 'true' && matrix.app.type == 'pages'
         env:
