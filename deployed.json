@@ -146,5 +146,27 @@
       ]
     },
     "firstDeployedAt": "2026-12-08T18:27:26+00:00"
+  },
+  "2026-12-12-bpm-key-finder": {
+    "kind": "web",
+    "type": "pages",
+    "url": "https://keytempo.pages.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/daily-builds/tree/main/2026-12-12-bpm-key-finder",
+    "portfolio": {
+      "slug": "keytempo",
+      "title": "KeyTempo BPM・キー判定",
+      "category": "tool",
+      "color": "cyan",
+      "icon": "ti ti-wave-sine",
+      "thumbLabel": "KEYTEMPO",
+      "description": "音源ファイルをドロップするだけで曲のBPMとキーを判定するツール。クリック音を重ねて確認、Camelot表記、カラオケのキー変更表、タップテンポつき。解析はすべてブラウザ内。",
+      "tags": [
+        "TypeScript",
+        "Vite",
+        "Web Audio",
+        "DSP"
+      ]
+    },
+    "firstDeployedAt": "2026-12-14T03:58:43+00:00"
   }
 }
