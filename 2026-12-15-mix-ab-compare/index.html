@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MIX聴き比べ Kurabe|音量(LUFS)をそろえて音源をA/B比較する無料ツール</title>
+    <meta name="description" content="MIX違い・マスタリング前後・リファレンス曲を、ラウドネス(LUFS)を自動でそろえて同じ位置のまま瞬時に切り替えて聴き比べる無料ツール。頭のずれの自動補正、ループ再生、ブラインドテストつき。音源はアップロードされずブラウザ内で処理します。" />
+    <link rel="canonical" href="https://kurabe.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kurabe — MIX聴き比べ(音量そろえてA/B比較)" />
+    <meta property="og:description" content="音源をドロップするだけで、音量をそろえて瞬時にA/B切り替え。ブラインドテストもできる無料ツール" />
+    <meta property="og:url" content="https://kurabe.pages.dev/" />
+    <meta property="og:image" content="https://kurabe.pages.dev/ogp.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#121019" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"Kurabe","alternateName":"MIX聴き比べ","url":"https://kurabe.pages.dev/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="/"><span class="logo-mark">⇄</span> Kurabe</a>
+      <span class="tagline">MIX聴き比べ</span>
+      <button id="pro-btn" class="pro-badge" type="button">Pro</button>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>MIX を<em>音量そろえて</em>、<em>同じ位置のまま</em>聴き比べ</h1>
+        <p class="lead">MIX 違い・マスタリング前後・リファレンス曲。<b>音源はアップロードされず、ブラウザの中だけで処理</b>します。</p>
+      </section>
+
+      <label id="drop" class="drop" tabindex="0">
+        <input id="file" type="file" accept="audio/*,video/mp4,.m4a,.flac,.ogg,.opus,.aac,.aif,.aiff" multiple hidden />
+        <span class="drop-icon" aria-hidden="true">⤓</span>
+        <span class="drop-main">比べたい音源を2つドラッグ&ドロップ</span>
+        <span class="drop-sub">またはタップして選ぶ(wav / mp3 / m4a / flac。無料版は2曲、Pro は8曲まで)</span>
+      </label>
+      <p id="status" class="status" aria-live="polite"></p>
+
+      <section id="compare" class="compare card" hidden>
+        <div id="switches" class="switches" role="group" aria-label="聴く音源"></div>
+        <p class="hint muted">キー <kbd>1</kbd>〜<kbd>8</kbd> で切り替え、<kbd>S</kbd> で次へ、<kbd>Space</kbd> で再生/停止、<kbd>←</kbd><kbd>→</kbd> で 5 秒移動</p>
+
+        <div class="transport">
+          <button id="play" class="play primary" type="button" aria-label="再生">▶</button>
+          <span id="time" class="time">0:00 / 0:00</span>
+          <span id="loop-info" class="loop-info muted">波形をドラッグでループ範囲</span>
+          <button id="loop-clear" type="button" class="link" hidden>ループ解除</button>
+        </div>
+        <canvas id="wave" class="wave" height="120"></canvas>
+
+        <div class="opts">
+          <label class="field-inline">音量合わせ
+            <select id="match">
+              <option value="quietest">いちばん小さい曲に合わせる(おすすめ)</option>
+              <option value="first">1曲目に合わせる</option>
+              <option value="off">そろえない(元の音量)</option>
+            </select>
+          </label>
+          <span id="match-info" class="muted"></span>
+        </div>
+
+        <div id="tracks" class="tracks"></div>
+
+        <div class="actions">
+          <button id="blind-start" type="button">🙈 ブラインドテスト</button>
+          <button id="notes-export" type="button">メモを書き出し <span class="pro-tag">Pro</span></button>
+          <button id="clear" type="button">クリア</button>
+        </div>
+
+        <div id="blind" class="blind" hidden>
+          <p id="blind-msg"></p>
+          <div class="blind-row">
+            <button id="blind-pick" type="button" class="primary">今聴いている方が好き</button>
+            <button id="blind-stop" type="button" class="link">やめる</button>
+          </div>
+        </div>
+        <div id="blind-result" class="blind-result" hidden></div>
+      </section>
+
+      <section class="about">
+        <h2>Kurabe でできること</h2>
+        <ul>
+          <li><b>音量(ラウドネス)を自動でそろえる</b>: 統合ラウドネス(LUFS・EBU R128 方式)を測り、いちばん小さい曲に合わせて下げます。「大きい方が良く聴こえる」錯覚なしで比べられます</li>
+          <li><b>同じ位置のまま瞬時に切り替え</b>: 全曲を同時に再生してゲインだけ切り替えるので、サビの同じ小節をそのまま聴き比べられます</li>
+          <li><b>頭のずれを自動補正</b>: 書き出しで頭の無音が違っても、アタックの位置から自動で合わせます(ms 単位で手動調整も可)</li>
+          <li><b>ループ再生</b>: 波形をドラッグして、気になる 8 小節だけを繰り返し</li>
+          <li><b>ブラインドテスト</b>: どれがどれか隠して並びを毎回シャッフル。思い込みなしで「本当に良い方」を選べます</li>
+          <li><b>Pro</b>: 8曲まで同時に比較、メモと数値を Markdown で書き出し(¥500 買い切り)</li>
+        </ul>
+        <h2>使い方のガイド</h2>
+        <ul>
+          <li><a href="/guide/how-to-compare/">MIX の聴き比べ方(音量をそろえる理由と手順)</a></li>
+          <li><a href="/guide/lufs/">LUFS とは?配信サービスの音量の目安</a></li>
+          <li><a href="/guide/reference-track/">リファレンス曲の使い方(歌ってみた・宅録 MIX)</a></li>
+        </ul>
+        <h2>よくある質問</h2>
+        <details><summary>音源はどこかに送られますか?</summary><p>送られません。読み込み・ラウドネス計測・再生まで、すべてお使いのブラウザの中で行います。</p></details>
+        <details><summary>音量をそろえるとき、音が歪みませんか?</summary><p>おすすめ設定(いちばん小さい曲に合わせる)では音量を下げるだけなので歪みません。「1曲目に合わせる」で上げる曲があり、ピークが 0dBFS を超えるときは表に警告を出します。</p></details>
+        <details><summary>スマホでも使えますか?</summary><p>使えます。ただし長い曲を何曲も読み込むとメモリを多く使うので、パソコンのほうが快適です。iPhone はマナーモードだと音が出ないことがあります。</p></details>
+      </section>
+    </main>
+
+    <dialog id="pro-dialog" class="dialog">
+      <form method="dialog">
+        <h2>Kurabe Pro(¥500 買い切り)</h2>
+        <p id="pro-reason" class="warn" hidden></p>
+        <ul>
+          <li>最大 8 曲を同時に聴き比べ(無料版は 2 曲)— MIX の v1〜v5 とリファレンスを並べて</li>
+          <li>メモ・ラウドネス・ゲイン・ブラインドテスト結果を Markdown で書き出し(依頼者とのやり取りに)</li>
+        </ul>
+        <p><a id="pro-buy" href="https://booth.pm/" target="_blank" rel="noopener">BOOTH で購入する</a>と、ライセンスキーが届きます。</p>
+        <label class="field">ライセンスキー<input id="pro-key" placeholder="KB-XXXX-XXXX-XXXX" autocomplete="off" /></label>
+        <p id="pro-msg" class="muted"></p>
+        <menu>
+          <button id="pro-activate" type="button" class="primary">有効にする</button>
+          <button value="close">閉じる</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <footer class="foot">© Kurabe · <a href="/guide/">ガイド</a> · 姉妹ツール <a href="https://keytempo.pages.dev/" rel="noopener">KeyTempo(BPM・キー判定)</a> · 処理はすべてブラウザ内で行われます</footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

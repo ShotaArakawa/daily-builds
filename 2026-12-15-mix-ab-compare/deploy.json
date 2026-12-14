@@ -1,0 +1,16 @@
+{
+  "type": "pages",
+  "name": "kurabe",
+  "build": "npm run build",
+  "output": "dist",
+  "portfolio": {
+    "slug": "kurabe",
+    "title": "Kurabe MIX聴き比べ",
+    "category": "tool",
+    "color": "violet",
+    "icon": "ti ti-arrows-exchange",
+    "thumbLabel": "KURABE",
+    "description": "MIX違い・マスタリング前後・リファレンス曲を、音量(LUFS)を自動でそろえて瞬時に切り替えて聴き比べるツール。頭合わせの自動補正、ループ再生、ブラインドテストつき。音源はブラウザ内で処理。",
+    "tags": ["TypeScript", "Vite", "Web Audio", "DSP"]
+  }
+}
