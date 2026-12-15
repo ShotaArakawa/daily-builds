@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 権限なし: 通信もしない。曲とセトリは端末内の SQLite だけ。ファイルの読み込みはユーザーが選んだものだけ(SAF) -->
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ブラウザやメモアプリの「共有」からコード譜のテキストを受け取る -->
+        <activity
+            android:name=".ui.EditActivity"
+            android:exported="true"
+            android:label="@string/share_label"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- ステージ画面は縦横どちらでも(タブレット横置き・譜面台用)。回転しても曲と位置は保つ -->
+        <activity
+            android:name=".ui.StageActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation" />
+        <activity android:name=".ui.SetlistActivity" android:exported="false" />
+
+    </application>
+</manifest>

@@ -19,3 +19,4 @@
 | 2026-12-14 | VST | LoudNavi 配信向けラウドネスメーター(`2026-12-14-loudness-meter/`) | Linuxでビルド(Pro/Free)・計測テスト26件(EBU 3341/3342)・UI描画確認 | Windowsビルド&DAWで実曲確認、次回はキューに新案3件を追加(Web/Android から) |
 | 2026-12-14 | 基盤 | アクセス解析の組み込み(計測スクリプトの自動差し込み、TrackPage・ChordRoll・Setori・KeyTempo に利用イベント。ダッシュボードは非公開リポジトリ service-metrics) | 4アプリのビルド・テスト成功、KeyTempo は今回の push で初回デプロイ予定 | Variables に METRICS_URL を登録して Deploy を手動実行 |
 | 2026-12-15 | Web | Kurabe MIX聴き比べ(`2026-12-15-mix-ab-compare/`)+キューに新案3件(Web/Android/VST) | npm ci・ビルド・テスト25件(EBU 3341 基準のLUFS・頭合わせ)・Playwright E2E成功、deploy.json(pages: kurabe)配置 | 実曲で聴き比べ&公開確認、次回はAndroid「弾き語り用 歌詞・コード譜ビューア」 |
+| 2026-12-16 | Android | ステージ譜 StageSheet 弾き語り用 歌詞・コード譜ビューア(`2026-12-16-stage-chord-viewer/`) | coreテスト49件成功、スタブでの全Javaコンパイル確認、譜面プレビューPNGで位置合わせを目視確認、Androidビルドは未実施(SDK取得不可) | Android Studioで実機ビルド&ペダル・自動スクロール確認、次回はVST「ボーカル用ダブラー(ADT)」 |
