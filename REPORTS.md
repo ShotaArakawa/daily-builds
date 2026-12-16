@@ -4,6 +4,7 @@
 各日報は `reports/YYYY-MM-DD.md` に保存されます。
 
 <!-- 新しい日報はこの行のすぐ下に追加 -->
+- [2026-12-17 WingVox ボーカル用ダブラー(VST)](reports/2026-12-17.md)
 - [2026-12-16 ステージ譜 StageSheet 歌詞・コード譜ビューア(Android)](reports/2026-12-16.md)
 - [2026-12-15 Kurabe MIX聴き比べ(Web)](reports/2026-12-15.md)
 - [2026-12-14 LoudNavi 配信向けラウドネスメーター(VST)](reports/2026-12-14.md)
