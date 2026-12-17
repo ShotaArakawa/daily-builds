@@ -21,3 +21,4 @@
 | 2026-12-15 | Web | Kurabe MIX聴き比べ(`2026-12-15-mix-ab-compare/`)+キューに新案3件(Web/Android/VST) | npm ci・ビルド・テスト25件(EBU 3341 基準のLUFS・頭合わせ)・Playwright E2E成功、deploy.json(pages: kurabe)配置 | 実曲で聴き比べ&公開確認、次回はAndroid「弾き語り用 歌詞・コード譜ビューア」 |
 | 2026-12-16 | Android | ステージ譜 StageSheet 弾き語り用 歌詞・コード譜ビューア(`2026-12-16-stage-chord-viewer/`) | coreテスト49件成功、スタブでの全Javaコンパイル確認、譜面プレビューPNGで位置合わせを目視確認、Androidビルドは未実施(SDK取得不可) | Android Studioで実機ビルド&ペダル・自動スクロール確認、次回はVST「ボーカル用ダブラー(ADT)」 |
 | 2026-12-17 | VST | WingVox ボーカル用ワンノブ・ダブラー(`2026-12-17-vocal-doubler/`) | Linuxでビルド(Pro/Free)・DSPテスト29件(モノ互換・ピッチ揺れ・SHIFT)・UI描画確認、store/ 作成 | Windowsビルド&歌声で WIDTH カーブ調整、次回はキューに新案3件を追加(Web/Android から) |
+| 2026-12-18 | Web | Tunetto オンラインチューナー(`2026-12-18-online-tuner/`)+キューに新案4件(1件目を作成、残りAndroid/VST/Web) | npm ci・ビルド(楽器別5ページ生成)・テスト40件(ピッチ検出精度・Low-B・基準音)・Playwright E2E成功、deploy.json(pages: tunetto)配置 | 実物の楽器・iPhoneで検出確認&公開URL確認、次回はAndroid「耳コピ用プレイヤー」 |

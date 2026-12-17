@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--@head-->
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://tunetto.pages.dev/ogp.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f1714" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"Tunetto","alternateName":"オンラインチューナー","url":"https://tunetto.pages.dev/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">♪</span> Tunetto</a>
+      <span class="tagline">オンラインチューナー</span>
+      <button id="pro-btn" class="pro-badge" type="button">Pro</button>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <!--@hero-->
+      </section>
+
+      <section class="tuner card" aria-label="チューナー">
+        <nav class="tabs" id="tabs" aria-label="楽器">
+          <a href="/guitar/" data-inst="guitar">ギター</a>
+          <a href="/bass/" data-inst="bass4">ベース4弦</a>
+          <a href="/bass/" data-inst="bass5">5弦</a>
+          <a href="/ukulele/" data-inst="ukulele">ウクレレ</a>
+          <a href="/chromatic/" data-inst="chromatic">クロマチック</a>
+        </nav>
+
+        <div class="controls">
+          <label class="field" id="tuning-field">チューニング
+            <select id="tuning"></select>
+          </label>
+          <div class="field">基準ピッチ A4
+            <div class="stepper">
+              <button id="a4-down" type="button" aria-label="基準ピッチを下げる">−</button>
+              <output id="a4">440</output><span class="unit">Hz</span>
+              <button id="a4-up" type="button" aria-label="基準ピッチを上げる">+</button>
+            </div>
+          </div>
+          <button id="names" class="chip" type="button" aria-pressed="false" title="音名の表記">C D E</button>
+        </div>
+
+        <div class="display" id="display" data-state="idle">
+          <div class="note"><span id="note">–</span><sub id="octave"></sub></div>
+          <svg class="gauge" viewBox="0 0 200 112" aria-hidden="true">
+            <path class="arc" d="M 20 100 A 80 80 0 0 1 180 100" />
+            <path class="arc-ok" d="M 94.4 20.2 A 80 80 0 0 1 105.6 20.2" />
+            <g class="ticks" id="ticks"></g>
+            <g id="needle" class="needle"><line x1="100" y1="100" x2="100" y2="26" /><circle cx="100" cy="100" r="6" /></g>
+            <text x="20" y="112" class="flat">♭</text>
+            <text x="180" y="112" class="sharp">♯</text>
+          </svg>
+          <p class="readout"><span id="cents">±0</span> セント · <span id="hz">— Hz</span></p>
+          <p id="hint" class="hint" aria-live="polite">マイクをオンにすると、ここに音名が出ます</p>
+          <button id="start" class="start primary" type="button">🎤 マイクをオンにして開始</button>
+        </div>
+
+        <div class="strings" id="strings" role="group" aria-label="弦(押すと基準音が鳴ります)"></div>
+        <div class="custom" id="custom" hidden></div>
+        <div class="row-opts">
+          <label class="check"><input id="auto" type="checkbox" checked /> 弦を自動で判定</label>
+          <button id="reset" class="link" type="button">✓ をリセット</button>
+        </div>
+        <div id="done" class="done" hidden>
+          <b>🎉 全部の弦がそろいました</b>
+          <span class="muted">弾く前にもう一周チェックすると完璧です</span>
+        </div>
+      </section>
+
+      <section class="seo">
+        <!--@seo-->
+      </section>
+    </main>
+
+    <dialog id="pro-dialog" class="dialog">
+      <form method="dialog">
+        <h2>Tunetto Pro <small>¥300 買い切り</small></h2>
+        <ul>
+          <li>変則チューニングがすべて使える(全音下げ・ドロップC/C♯・DADGAD・オープンG/D/E/C、5弦の半音下げ、ウクレレのD)</li>
+          <li><b>カスタム</b>: 弦ごとに半音単位で自由にずらせる(設定は端末に保存)</li>
+          <li>今後追加する広告を表示しない</li>
+        </ul>
+        <p class="muted">購入すると届くライセンスキー(TN-XXXX-XXXX-XXXX)を入力してください。キーはこの端末のブラウザに保存されます。</p>
+        <label class="field">ライセンスキー <input id="pro-key" autocomplete="off" placeholder="TN-XXXX-XXXX-XXXX" /></label>
+        <p id="pro-msg" class="status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <a id="pro-buy" class="btn" href="https://booth.pm/" target="_blank" rel="noopener">BOOTH で購入</a>
+          <button id="pro-activate" class="primary" type="button" value="">有効にする</button>
+          <button class="link" value="close">閉じる</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="foot">
+      <p><a href="/guitar/">ギター</a> · <a href="/bass/">ベース</a> · <a href="/ukulele/">ウクレレ</a> · <a href="/chromatic/">クロマチック</a></p>
+      <p class="muted">音はブラウザの中だけで解析し、送信・録音しません。</p>
+      <p class="muted">姉妹ツール: <a href="https://keytempo.pages.dev/">KeyTempo(曲のBPM・キー判定)</a> · <a href="https://chordroll.pages.dev/">ChordRoll(コード進行)</a> · <a href="https://setori.pages.dev/">Setori(セトリ作成)</a></p>
+      <p class="muted">© Tunetto</p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

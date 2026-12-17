@@ -1,0 +1,16 @@
+{
+  "type": "pages",
+  "name": "tunetto",
+  "build": "npm run build",
+  "output": "dist",
+  "portfolio": {
+    "slug": "tunetto",
+    "title": "Tunetto オンラインチューナー",
+    "category": "tool",
+    "color": "green",
+    "icon": "ti ti-adjustments-horizontal",
+    "thumbLabel": "TUNETTO",
+    "description": "ブラウザで使える無料のチューナー。マイクで音を聴き取ってギター・ベース・ウクレレの弦を自動判定し、針で音程のずれを表示する。変則チューニング・基準ピッチ変更・クロマチック・基準音の再生に対応。",
+    "tags": ["TypeScript", "Vite", "Web Audio", "DSP"]
+  }
+}
