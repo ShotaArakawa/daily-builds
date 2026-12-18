@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 曲ごとの練習設定(速度・ループ・ブックマーク)と設定を Google バックアップ対象にする。波形キャッシュは対象外 -->
+<full-backup-content>
+    <include domain="sharedpref" path="songs.xml" />
+    <include domain="sharedpref" path="settings.xml" />
+</full-backup-content>

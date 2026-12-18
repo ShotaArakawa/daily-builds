@@ -22,3 +22,4 @@
 | 2026-12-16 | Android | ステージ譜 StageSheet 弾き語り用 歌詞・コード譜ビューア(`2026-12-16-stage-chord-viewer/`) | coreテスト49件成功、スタブでの全Javaコンパイル確認、譜面プレビューPNGで位置合わせを目視確認、Androidビルドは未実施(SDK取得不可) | Android Studioで実機ビルド&ペダル・自動スクロール確認、次回はVST「ボーカル用ダブラー(ADT)」 |
 | 2026-12-17 | VST | WingVox ボーカル用ワンノブ・ダブラー(`2026-12-17-vocal-doubler/`) | Linuxでビルド(Pro/Free)・DSPテスト29件(モノ互換・ピッチ揺れ・SHIFT)・UI描画確認、store/ 作成 | Windowsビルド&歌声で WIDTH カーブ調整、次回はキューに新案3件を追加(Web/Android から) |
 | 2026-12-18 | Web | Tunetto オンラインチューナー(`2026-12-18-online-tuner/`)+キューに新案4件(1件目を作成、残りAndroid/VST/Web) | npm ci・ビルド(楽器別5ページ生成)・テスト40件(ピッチ検出精度・Low-B・基準音)・Playwright E2E成功、deploy.json(pages: tunetto)配置 | 実物の楽器・iPhoneで検出確認&公開URL確認、次回はAndroid「耳コピ用プレイヤー」 |
+| 2026-12-19 | Android | ミミコピ MimiCopi 耳コピ・練習用プレイヤー(`2026-12-19-ear-copy-player/`) | coreテスト46件成功、スタブでの全Javaコンパイル確認(警告なし)、画面プレビューPNGで配置確認、Androidビルドは未実施(SDK取得不可) | Android Studioで実機ビルド&速度/キー変更の音質・ループ精度確認、次回はVST「ボーカル用ワンノブ・リバーブ」 |
