@@ -1,0 +1,16 @@
+{
+  "type": "vst",
+  "target": "HaloVox",
+  "product": "HaloVox Free",
+  "cmake_flags": "-DHALOVOX_PRO=OFF -DHALOVOX_BUILD_TESTS=OFF",
+  "portfolio": {
+    "slug": "halovox",
+    "title": "HaloVox",
+    "color": "violet",
+    "icon": "ti ti-wave-sine",
+    "thumbLabel": "HALOVOX",
+    "description": "ノブ1つで部屋→ホールまで動かせるボーカル用リバーブ。歌っている間は残響を引っ込めるダッキング付き(VST3)。",
+    "tags": ["C++", "JUCE", "CMake", "DSP", "VST3"],
+    "category": "plugin"
+  }
+}
