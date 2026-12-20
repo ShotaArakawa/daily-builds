@@ -212,5 +212,26 @@
       ]
     },
     "firstDeployedAt": "2026-12-17T18:31:08+00:00"
+  },
+  "2026-12-21-mix-request": {
+    "kind": "web",
+    "type": "pages",
+    "url": "https://mixirai.pages.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/daily-builds/tree/main/2026-12-21-mix-request",
+    "portfolio": {
+      "slug": "mixirai",
+      "title": "MixIrai MIX依頼 見積もり&依頼書メーカー",
+      "category": "web",
+      "color": "rose",
+      "icon": "ti ti-file-invoice",
+      "thumbLabel": "MIXIRAI",
+      "description": "歌ってみたの MIX 依頼で、曲の長さ・ボーカル本数・ハモり・ピッチ補正・納期を選ぶと相場の目安と、MIX 師に送る依頼書(素材リスト・BPM/キー・参考音源)を作成。共有URL・PDF に対応し、MIX 師は自分の料金表入りの依頼フォームを配れる。",
+      "tags": [
+        "TypeScript",
+        "Vite",
+        "静的サイト"
+      ]
+    },
+    "firstDeployedAt": "2026-12-20T18:29:41+00:00"
   }
 }
