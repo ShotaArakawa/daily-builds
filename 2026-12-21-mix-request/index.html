@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>歌ってみた MIX 依頼の見積もり&依頼書メーカー｜相場がわかる無料ツール - MixIrai</title>
+    <meta name="description" content="歌ってみたの MIX 依頼の相場を、曲の長さ・ボーカル本数・ハモり・ピッチ補正・納期から目安で計算。MIX 師に送る依頼書(素材リスト・BPM/キー・参考音源)もそのまま作れて、共有URL・PDF に対応。登録不要・無料。" />
+    <link rel="canonical" href="https://mixirai.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MIX 依頼の見積もり&依頼書メーカー - MixIrai" />
+    <meta property="og:description" content="歌ってみた MIX の相場の目安と、MIX 師に送る依頼書を1分で。" />
+    <meta property="og:url" content="https://mixirai.pages.dev/" />
+    <meta property="og:image" content="https://mixirai.pages.dev/ogp.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1a1220" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"MixIrai","alternateName":"MIX 依頼 見積もり&依頼書メーカー","url":"https://mixirai.pages.dev/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+    </script>
+  </head>
+  <body>
+    <header class="top no-print">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">✎</span> MixIrai</a>
+      <span class="tagline">MIX 依頼 見積もり&依頼書</span>
+      <button id="pro-btn" class="pro-badge" type="button">Pro</button>
+    </header>
+
+    <main class="wrap">
+      <section class="hero no-print" id="hero">
+        <h1>歌ってみた MIX 依頼の<br class="sp" />見積もり&依頼書メーカー</h1>
+        <p class="lead">曲の長さ・ボーカルの本数・ハモり・ピッチ補正・納期を選ぶだけで、<strong>相場の目安</strong>と、MIX 師さんに送る<strong>依頼書</strong>ができます。登録不要・入力内容はどこにも送信されません。</p>
+      </section>
+
+      <section class="mixer-banner no-print" id="mixer-banner" hidden>
+        <img id="mixer-logo" alt="" hidden />
+        <div>
+          <p class="mixer-to"><span id="mixer-name"></span> さんへの MIX 依頼フォーム</p>
+          <p class="mixer-msg" id="mixer-msg"></p>
+        </div>
+      </section>
+
+      <nav class="tabs no-print" aria-label="モード">
+        <button type="button" class="tab" id="tab-singer" aria-selected="true">歌い手:見積もり・依頼書</button>
+        <button type="button" class="tab" id="tab-mixer" aria-selected="false">MIX 師:依頼フォームを作る</button>
+      </nav>
+
+      <div class="grid" id="singer-view">
+        <form class="card form no-print" id="form" autocomplete="off">
+          <h2>曲の情報</h2>
+          <label class="field">曲名<input name="title" maxlength="120" placeholder="例: 夜に駆ける" /></label>
+          <label class="field">原曲(アーティスト)<input name="original" maxlength="120" placeholder="例: YOASOBI" /></label>
+          <label class="field">原曲 URL<input name="originalUrl" type="url" placeholder="https://" /></label>
+          <div class="row3">
+            <label class="field">尺<input name="length" inputmode="numeric" placeholder="4:00" value="4:00" /></label>
+            <label class="field">BPM<input name="bpm" inputmode="decimal" maxlength="10" placeholder="130" /></label>
+            <label class="field">キー<input name="key" maxlength="20" placeholder="原キー / +2" /></label>
+          </div>
+          <p class="hint">BPM・キーがわからないときは <a href="https://keytempo.pages.dev/" target="_blank" rel="noopener">KeyTempo</a> で音源から調べられます。</p>
+
+          <h2>お願いする内容</h2>
+          <div class="row2">
+            <label class="field">メインボーカル<select name="mainTracks"><option value="1">1本(ソロ)</option><option value="2">2本(デュエット)</option><option value="3">3本</option><option value="4">4本</option><option value="6">6本</option><option value="8">8本(合唱)</option></select></label>
+            <label class="field">ハモり・コーラス<input name="harmonyTracks" type="number" min="0" max="40" value="2" /></label>
+          </div>
+          <fieldset class="seg"><legend>ピッチ補正</legend>
+            <label><input type="radio" name="pitch" value="none" />なし</label>
+            <label><input type="radio" name="pitch" value="light" checked />軽め</label>
+            <label><input type="radio" name="pitch" value="full" />しっかり</label>
+          </fieldset>
+          <fieldset class="seg"><legend>オケ</legend>
+            <label><input type="radio" name="inst" value="2mix" checked />2mix(1本)</label>
+            <label><input type="radio" name="inst" value="stems" />パラ(オケもミックス)</label>
+          </fieldset>
+          <fieldset class="seg"><legend>納期</legend>
+            <label><input type="radio" name="deadline" value="normal" checked />通常</label>
+            <label><input type="radio" name="deadline" value="rush" />急ぎ 1週間</label>
+            <label><input type="radio" name="deadline" value="express" />特急 3日</label>
+          </fieldset>
+          <div class="checks">
+            <label><input type="checkbox" name="timing" />タイミング補正もお願いする</label>
+            <label><input type="checkbox" name="short" />ショート版(TikTok / Shorts)も欲しい</label>
+          </div>
+          <div class="row2">
+            <label class="field">希望納期<input name="dueDate" type="date" /></label>
+            <label class="field">書き出し形式<select name="format"><option value="wav48">WAV 48kHz(動画)</option><option value="wav44">WAV 44.1kHz(配信)</option><option value="mp3">MP3</option></select></label>
+          </div>
+          <label class="field">参考にしたい MIX の URL<input name="refUrl" type="url" placeholder="https://" /></label>
+          <label class="field">ご要望<textarea name="notes" rows="3" maxlength="2000" placeholder="例: サビはリバーブ深めで&#10;ハモりは少し控えめに"></textarea></label>
+
+          <h2>素材の準備</h2>
+          <div class="checks" id="materials"></div>
+          <p class="hint">素材の書き出し方は <a href="/sozai/">MIX 依頼の素材の渡し方</a> にまとめています。</p>
+
+          <h2>あなたのこと</h2>
+          <div class="row2">
+            <label class="field">お名前(活動名)<input name="singer" maxlength="60" /></label>
+            <label class="field">連絡先<input name="contact" maxlength="120" placeholder="X の ID・メールなど" /></label>
+          </div>
+        </form>
+
+        <div class="out" id="print-area">
+          <section class="card estimate">
+            <h2 id="est-title">相場の目安</h2>
+            <div id="est"></div>
+            <p class="hint" id="est-note">※個人で受けている MIX 師さんの料金をざっくり3段階に分けた目安です。実際の料金は MIX 師さんごとに違うので、必ず本人に見積もりをもらってください。</p>
+          </section>
+          <section class="card request">
+            <h2>依頼書</h2>
+            <pre id="request-text" class="request-text"></pre>
+            <div class="actions no-print">
+              <button type="button" class="btn primary" id="copy-text">テキストをコピー</button>
+              <button type="button" class="btn" id="copy-url">共有URLをコピー</button>
+              <button type="button" class="btn" id="print">PDF / 印刷</button>
+            </div>
+            <p class="hint no-print">共有URLには入力内容がまるごと入ります(サーバーには保存しません)。DM で送れば MIX 師さんが同じ画面で開けます。</p>
+          </section>
+          <p class="credit" id="credit">MixIrai — mixirai.pages.dev</p>
+        </div>
+      </div>
+
+      <div class="grid" id="mixer-view" hidden>
+        <form class="card form" id="mixer-form" autocomplete="off">
+          <h2>あなた(MIX 師)の情報</h2>
+          <label class="field">名前(活動名)<input name="name" maxlength="40" placeholder="例: ○○ MIX" /></label>
+          <label class="field">連絡先<input name="contact" maxlength="120" placeholder="X の ID・メールなど" /></label>
+          <label class="field">ひとこと<textarea name="message" rows="2" maxlength="300" placeholder="例: 依頼書を作って DM で送ってください。2営業日以内に返信します"></textarea></label>
+          <h2>料金表 <span class="pro-tag">Pro</span></h2>
+          <p class="hint">Pro では自分の料金で見積もりが出るフォームと、ロゴ入りのフォームを配れます。無料版のフォームは相場の目安を表示します。</p>
+          <label class="field">ロゴ画像の URL(https)<input name="logo" type="url" placeholder="https://…/icon.png" data-pro /></label>
+          <div class="price-grid" id="price-grid"></div>
+        </form>
+        <div class="out">
+          <section class="card">
+            <h2>依頼フォームの URL</h2>
+            <p>このURLをプロフィールや固定ポストに貼ると、依頼者は項目を選ぶだけで依頼書を作って送ってくれます。</p>
+            <input id="mixer-url" class="url" readonly />
+            <div class="actions">
+              <button type="button" class="btn primary" id="copy-mixer-url">URLをコピー</button>
+              <a class="btn" id="open-mixer-url" target="_blank" rel="noopener">開いて確認</a>
+            </div>
+            <p class="hint" id="mixer-pro-note"></p>
+          </section>
+          <section class="card">
+            <h2>この料金表での例</h2>
+            <p class="hint">メイン1本・ハモり2本・ピッチ軽め・4分・通常納期の場合</p>
+            <div id="mixer-sample"></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="card seo no-print">
+        <h2>MIX 依頼の相場はいくら?</h2>
+        <p>個人の MIX 師さんに歌ってみたの MIX を頼むと、ボーカル1本・ハモり数本・軽いピッチ補正で、駆け出しの方なら数千円、実績の多い方なら1〜3万円前後が目安です。料金が変わる主なポイントは、<strong>ボーカルとハモりの本数</strong>、<strong>ピッチ・タイミング補正の量</strong>、<strong>オケがパラデータかどうか</strong>、<strong>尺</strong>、<strong>納期</strong>です。詳しくは <a href="/souba/">MIX 依頼の相場と料金の決まり方</a> へ。</p>
+        <h2>依頼書には何を書けばいい?</h2>
+        <p>曲名と原曲、尺・BPM・キー、パートの本数、補正の希望、納期、書き出し形式、参考にしたい MIX があれば十分です。最初の DM でここまで伝わると、見積もりがすぐ返ってきてやりとりも短くなります。→ <a href="/kakikata/">MIX 依頼書の書き方と例文</a></p>
+        <ul class="links">
+          <li><a href="/souba/">MIX 依頼の相場と料金の決まり方</a></li>
+          <li><a href="/kakikata/">MIX 依頼書の書き方(コピペ用の例文つき)</a></li>
+          <li><a href="/sozai/">MIX 依頼の素材の渡し方チェックリスト</a></li>
+          <li><a href="https://kurabe-b8t.pages.dev/" target="_blank" rel="noopener">Kurabe — 届いた MIX をラウドネスをそろえて聴き比べ</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <dialog id="pro-dialog" class="dialog">
+      <form method="dialog">
+        <h2>MixIrai Pro(買い切り ¥800)</h2>
+        <ul>
+          <li>自分の料金表で見積もりが出る依頼フォーム</li>
+          <li>フォームにロゴ(アイコン)を表示</li>
+          <li>依頼書・PDF のクレジット表示を消す</li>
+        </ul>
+        <p><a id="pro-buy" href="https://booth.pm/" target="_blank" rel="noopener">BOOTH でライセンスキーを購入</a></p>
+        <label class="field">ライセンスキー<input id="pro-key" placeholder="MR-XXXX-XXXX-XXXX" /></label>
+        <p id="pro-msg" class="hint"></p>
+        <div class="actions">
+          <button type="button" class="btn primary" id="pro-activate">有効にする</button>
+          <button class="btn" value="close">閉じる</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="foot no-print">
+      <p>MixIrai は入力内容をサーバーに送りません。表示される金額は目安です。</p>
+      <p>姉妹サービス: <a href="https://kurabe-b8t.pages.dev/">Kurabe</a> / <a href="https://keytempo.pages.dev/">KeyTempo</a> / <a href="https://tunetto.pages.dev/">Tunetto</a></p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -24,3 +24,4 @@
 | 2026-12-18 | Web | Tunetto オンラインチューナー(`2026-12-18-online-tuner/`)+キューに新案4件(1件目を作成、残りAndroid/VST/Web) | npm ci・ビルド(楽器別5ページ生成)・テスト40件(ピッチ検出精度・Low-B・基準音)・Playwright E2E成功、deploy.json(pages: tunetto)配置 | 実物の楽器・iPhoneで検出確認&公開URL確認、次回はAndroid「耳コピ用プレイヤー」 |
 | 2026-12-19 | Android | ミミコピ MimiCopi 耳コピ・練習用プレイヤー(`2026-12-19-ear-copy-player/`) | coreテスト46件成功、スタブでの全Javaコンパイル確認(警告なし)、画面プレビューPNGで配置確認、Androidビルドは未実施(SDK取得不可) | Android Studioで実機ビルド&速度/キー変更の音質・ループ精度確認、次回はVST「ボーカル用ワンノブ・リバーブ」 |
 | 2026-12-20 | VST | HaloVox ボーカル用ワンノブ・リバーブ(`2026-12-20-vocal-reverb/`) | Linuxでビルド(Pro/Free)・DSPテスト27件(RT60・プリディレイ・ダッキング・安定性)・UI描画確認、store/ 作成 | Windowsビルド&歌声で SPACE カーブ・ダッキング調整、次回はWeb「MIX 依頼 見積もり&依頼書メーカー」 |
+| 2026-12-21 | Web | MixIrai MIX依頼 見積もり&依頼書メーカー(`2026-12-21-mix-request/`) | npm ci・ビルド・テスト22件・Playwright E2E成功、deploy.json(pages: mixirai)配置 | 公開URL確認&相場の数字を実際の料金で調整、次回はキューが空なので新案3件を追加(Android から) |

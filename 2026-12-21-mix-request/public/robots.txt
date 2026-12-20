@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mixirai.pages.dev/sitemap.xml
