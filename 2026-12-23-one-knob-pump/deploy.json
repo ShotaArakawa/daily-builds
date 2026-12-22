@@ -1,0 +1,16 @@
+{
+  "type": "vst",
+  "target": "NoriPump",
+  "product": "NoriPump Free",
+  "cmake_flags": "-DNORIPUMP_PRO=OFF -DNORIPUMP_BUILD_TESTS=OFF",
+  "portfolio": {
+    "slug": "noripump",
+    "title": "NoriPump",
+    "color": "green",
+    "icon": "ti ti-activity-heartbeat",
+    "thumbLabel": "NORIPUMP",
+    "description": "キック無しでもBPMに合わせて音量を揺らし「ポンプ感」を出すワンノブ・ダッキング。カーブ3種、Pro は拍の長さ・カーブ描画・低域だけダッキング(VST3)。",
+    "tags": ["C++", "JUCE", "CMake", "DSP", "VST3"],
+    "category": "plugin"
+  }
+}

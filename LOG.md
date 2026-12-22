@@ -26,3 +26,4 @@
 | 2026-12-20 | VST | HaloVox ボーカル用ワンノブ・リバーブ(`2026-12-20-vocal-reverb/`) | Linuxでビルド(Pro/Free)・DSPテスト27件(RT60・プリディレイ・ダッキング・安定性)・UI描画確認、store/ 作成 | Windowsビルド&歌声で SPACE カーブ・ダッキング調整、次回はWeb「MIX 依頼 見積もり&依頼書メーカー」 |
 | 2026-12-21 | Web | MixIrai MIX依頼 見積もり&依頼書メーカー(`2026-12-21-mix-request/`) | npm ci・ビルド・テスト22件・Playwright E2E成功、deploy.json(pages: mixirai)配置 | 公開URL確認&相場の数字を実際の料金で調整、次回はキューが空なので新案3件を追加(Android から) |
 | 2026-12-22 | Android | 押さえ方図鑑 OsaeChord ギター・ウクレレのコード押さえ方(`2026-12-22-guitar-chord-book/`)+キューに新案3件(Android/VST/Web、1件目を作成) | coreテスト41件成功(定番形の順位・全24種×12ルート×3調弦の妥当性・逆引き・カポ)、スタブでの全Javaコンパイル確認(警告なし)、画面プレビューPNGで確認、Androidビルドは未実施(SDK取得不可) | Android Studioで実機ビルド&試聴音・並び順確認、次回はVST「ワンノブ・ポンプ」 |
+| 2026-12-23 | VST | NoriPump ワンノブ・ポンプ(サイドチェイン風ダッキング)(`2026-12-23-one-knob-pump/`) | Linuxでビルド(Pro/Free)・DSPテスト31件(拍同期・ループ追従・段差なし・LOW ONLY の帯域分割)・UI描画確認、store/ 作成 | Windowsビルド&DAWで拍同期・カーブを耳で確認、次回はWeb「TAB譜メーカー」 |
