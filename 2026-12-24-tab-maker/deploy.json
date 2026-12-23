@@ -1,0 +1,16 @@
+{
+  "type": "pages",
+  "name": "tabkaku",
+  "build": "npm run build",
+  "output": "dist",
+  "portfolio": {
+    "slug": "tabkaku",
+    "title": "TabKaku TAB譜メーカー",
+    "category": "web",
+    "color": "blue",
+    "icon": "ti ti-guitar-pick",
+    "thumbLabel": "TABKAKU",
+    "description": "ギター・ベース・ウクレレの TAB 譜を数字キーで打ち込めるブラウザツール。リズム(符幹・連桁)つきで表示し、その場で試聴、PNG・PDF・テキスト TAB・共有URL で書き出し。Pro は長い譜面・クレジット非表示・MIDI 書き出し。",
+    "tags": ["TypeScript", "Vite", "Web Audio", "静的サイト"]
+  }
+}

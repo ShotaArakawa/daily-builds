@@ -4,6 +4,7 @@
 各日報は `reports/YYYY-MM-DD.md` に保存されます。
 
 <!-- 新しい日報はこの行のすぐ下に追加 -->
+- [2026-12-24 TabKaku TAB譜メーカー(Web)](reports/2026-12-24.md)
 - [2026-12-23 NoriPump ワンノブ・ポンプ(VST)](reports/2026-12-23.md)
 - [2026-12-22 押さえ方図鑑 OsaeChord ギター・ウクレレのコード押さえ方(Android)](reports/2026-12-22.md)
 - [2026-12-21 MixIrai MIX依頼 見積もり&依頼書メーカー(Web)](reports/2026-12-21.md)

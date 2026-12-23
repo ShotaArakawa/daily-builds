@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TAB譜メーカー｜ギター・ベースのタブ譜をブラウザで無料作成 - TabKaku</title>
+    <meta name="description" content="ギター・ベース・ウクレレの TAB 譜(タブ譜)を、キーボードの数字キーでサクサク打ち込めるブラウザの無料ツール。その場で試聴、PNG 画像・PDF・テキストで書き出し、共有URL で送れます。登録不要・インストール不要。" />
+    <link rel="canonical" href="https://tabkaku.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="TAB譜メーカー - TabKaku" />
+    <meta property="og:description" content="ギター・ベースの TAB 譜を数字キーで打ち込み、試聴して PNG・PDF・共有URL に。無料・登録不要。" />
+    <meta property="og:url" content="https://tabkaku.pages.dev/" />
+    <meta property="og:image" content="https://tabkaku.pages.dev/ogp.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#10161f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"TabKaku","alternateName":"TAB譜メーカー","url":"https://tabkaku.pages.dev/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+    </script>
+  </head>
+  <body>
+    <header class="top no-print">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">T</span> TabKaku</a>
+      <span class="tagline">TAB譜メーカー</span>
+      <button id="pro-btn" class="pro-badge" type="button">Pro</button>
+    </header>
+
+    <main class="wrap no-print">
+      <section class="hero">
+        <h1>TAB譜メーカー<span class="h1-sub">ギター・ベースのタブ譜をブラウザで作成</span></h1>
+        <p class="lead">譜面をクリックして<strong>数字キーでフレットを入力</strong>するだけ。その場で<strong>試聴</strong>して、<strong>PNG 画像・PDF・テキスト</strong>で書き出し、<strong>共有URL</strong>で送れます。登録不要・入力内容はどこにも送信されません。</p>
+      </section>
+
+      <section class="card meta" aria-label="曲の設定">
+        <label class="field">曲名<input id="f-title" maxlength="120" placeholder="例: リフ練習 その1" /></label>
+        <label class="field">アーティスト・作者<input id="f-artist" maxlength="120" placeholder="例: 自作" /></label>
+        <label class="field">楽器<select id="f-inst"></select></label>
+        <label class="field">チューニング<select id="f-tuning"></select></label>
+        <label class="field small">BPM<input id="f-bpm" type="number" min="30" max="300" value="100" /></label>
+        <label class="field small">拍子<select id="f-beats">
+          <option value="2">2/4</option><option value="3">3/4</option><option value="4" selected>4/4</option><option value="5">5/4</option><option value="6">6/4</option><option value="7">7/4</option>
+        </select></label>
+      </section>
+
+      <section class="card palette" aria-label="入力パレット">
+        <div class="group" role="group" aria-label="音の長さ">
+          <span class="glabel">長さ</span>
+          <button type="button" data-dur="16" title="全音符 (Q)">全</button>
+          <button type="button" data-dur="8" title="2分音符 (W)">2分</button>
+          <button type="button" data-dur="4" title="4分音符 (E)">4分</button>
+          <button type="button" data-dur="2" title="8分音符 (R)">8分</button>
+          <button type="button" data-dur="1" title="16分音符 (T)">16分</button>
+          <button type="button" id="b-dot" title="付点 (.)">付点</button>
+        </div>
+        <div class="group" role="group" aria-label="奏法">
+          <span class="glabel">奏法</span>
+          <button type="button" data-tech="h" title="ハンマリング (H)">H</button>
+          <button type="button" data-tech="p" title="プリング (P)">P</button>
+          <button type="button" data-tech="/" title="スライドアップ (/)">／</button>
+          <button type="button" data-tech="\" title="スライドダウン (\)">＼</button>
+          <button type="button" data-tech="b" title="チョーキング (B)">b</button>
+          <button type="button" data-tech="~" title="ビブラート (V)">〜</button>
+          <button type="button" id="b-mute" title="ミュート (X)">×</button>
+        </div>
+        <div class="group" role="group" aria-label="編集">
+          <button type="button" id="b-inscol" title="カーソルの前に列を入れる (I)">列を挿入</button>
+          <button type="button" id="b-delcol" title="列を削除 (Shift+Delete)">列を削除</button>
+          <button type="button" id="b-addmeas" title="次に小節を追加 (Enter)">小節を追加</button>
+          <button type="button" id="b-undo" title="元に戻す (Ctrl+Z)">↶</button>
+          <button type="button" id="b-redo" title="やり直す (Ctrl+Y)">↷</button>
+        </div>
+      </section>
+
+      <section class="card sheet-card">
+        <div class="transport">
+          <button type="button" id="b-play" class="primary">▶ 試聴</button>
+          <label class="check"><input type="checkbox" id="f-loop" /> ループ</label>
+          <span class="status" id="status" aria-live="polite"></span>
+          <span class="count" id="count"></span>
+        </div>
+        <div id="sheet" class="sheet" tabindex="0" role="application" aria-label="TAB譜。クリックして数字キーで入力"></div>
+        <div class="pad" aria-label="スマホ用の入力キー">
+          <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="4">4</button><button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button><button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="0">0</button>
+          <button type="button" data-key="ArrowUp">↑</button><button type="button" data-key="ArrowDown">↓</button><button type="button" data-key="ArrowLeft">←</button><button type="button" data-key="ArrowRight">→</button><button type="button" data-key="Backspace">消す</button>
+        </div>
+      </section>
+
+      <section class="card export">
+        <h2>書き出し・共有</h2>
+        <div class="actions">
+          <button type="button" id="b-png" class="primary">PNG 画像で保存</button>
+          <button type="button" id="b-print">PDF・印刷</button>
+          <button type="button" id="b-text">テキスト TAB をコピー</button>
+          <button type="button" id="b-share">共有URL をコピー</button>
+          <button type="button" id="b-midi">MIDI で保存 <span class="pro-tag">Pro</span></button>
+          <button type="button" id="b-new" class="ghost">新しく作る</button>
+        </div>
+        <details>
+          <summary>テキスト TAB のプレビュー(掲示板・X・メモ帳に貼れる形)</summary>
+          <pre id="ascii" class="ascii"></pre>
+        </details>
+      </section>
+
+      <section class="card help">
+        <h2>キーボードの使い方</h2>
+        <dl class="keys">
+          <dt>0〜9</dt><dd>フレット(1→2 と続けて打つと 12)</dd>
+          <dt>← →</dt><dd>前/次の列(最後なら自動で増える)</dd>
+          <dt>↑ ↓</dt><dd>弦を移動</dd>
+          <dt>Q W E R T</dt><dd>全・2分・4分・8分・16分 / <kbd>.</kbd> 付点</dd>
+          <dt>H P / \ B V</dt><dd>ハンマリング・プリング・スライド・チョーキング・ビブラート</dd>
+          <dt>X</dt><dd>ミュート(×)</dd>
+          <dt>Delete</dt><dd>音を消す / <kbd>Shift</kbd>+<kbd>Delete</kbd> 列を削除 / <kbd>I</kbd> 列を挿入</dd>
+          <dt>Enter</dt><dd>次に小節を追加</dd>
+          <dt>Space</dt><dd>試聴 / 停止</dd>
+          <dt>Ctrl+Z</dt><dd>元に戻す(Ctrl+Y でやり直し)</dd>
+        </dl>
+        <p class="hint">譜面は自動でこの端末に保存されます。無料版は 16 小節まで(1ページ分)。</p>
+      </section>
+
+      <section class="links">
+        <h2>TAB 譜の読みもの</h2>
+        <ul>
+          <li><a href="/kakikata/">TAB 譜の読み方と書き方(初心者向け)</a></li>
+          <li><a href="/kigou/">TAB 譜の記号一覧(H・P・スライド・チョーキング・ミュート)</a></li>
+          <li><a href="/bass/">ベースの TAB 譜を作るには(4弦・5弦)</a></li>
+        </ul>
+        <p class="sister">姉妹ツール: <a href="https://tunetto.pages.dev/" target="_blank" rel="noopener">Tunetto(オンラインチューナー)</a> / <a href="https://keytempo.pages.dev/" target="_blank" rel="noopener">KeyTempo(BPM・キー判定)</a> / <a href="https://chordroll.pages.dev/" target="_blank" rel="noopener">ChordRoll(コード進行&MIDI)</a></p>
+      </section>
+    </main>
+
+    <dialog id="pro-dialog" class="no-print">
+      <form method="dialog">
+        <h2>TabKaku Pro(買い切り ¥600)</h2>
+        <p id="pro-reason" class="reason" hidden></p>
+        <ul>
+          <li>16 小節を超える長い譜面(複数ページ)</li>
+          <li>PNG・PDF・テキストの「TabKaku で作成」クレジットを非表示</li>
+          <li>MIDI 書き出し(DAW や Guitar 系ソフトに読み込める)</li>
+        </ul>
+        <p><a id="pro-buy" href="https://booth.pm/" target="_blank" rel="noopener">BOOTH でライセンスキーを購入</a></p>
+        <label class="field">ライセンスキー<input id="pro-key" placeholder="TK-XXXX-XXXX-XXXX" autocomplete="off" /></label>
+        <p id="pro-msg" class="hint"></p>
+        <div class="actions">
+          <button type="button" id="pro-activate" class="primary">有効にする</button>
+          <button value="close">閉じる</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="print-area" class="print-only"></div>
+    <div id="toast" class="toast no-print" role="status" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

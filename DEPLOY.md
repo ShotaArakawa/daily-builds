@@ -126,6 +126,7 @@ Web をデプロイすると、そのまま Search Console に登録してサイ
 | KeyTempo | `analyze_done`(解析完了) |
 | Kurabe | `compare_play`(2曲以上で初めて再生)/ `blind_done`(ブラインドテスト完了)/ `notes_export`(メモ書き出し) |
 | Tunetto | `tuner_start`(チューナー開始)/ `all_tuned`(全弦そろった)/ `tone_play`(基準音) |
+| TabKaku | `tab_export`(PNG・PDF・テキスト・MIDI の書き出し)/ `share_url`(共有URLのコピー)/ `preview_play`(試聴) |
 
 ## VST の出品用素材セット
 
