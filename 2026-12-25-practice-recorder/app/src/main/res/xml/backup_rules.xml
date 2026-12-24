@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 設定とテイク一覧だけをバックアップ(音声ファイルは大きいので対象外。残したいテイクは「共有」で書き出す) -->
+<full-backup-content>
+    <include domain="sharedpref" path="prefs.xml" />
+    <include domain="file" path="takes.tsv" />
+</full-backup-content>
