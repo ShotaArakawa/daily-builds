@@ -29,3 +29,4 @@
 | 2026-12-23 | VST | NoriPump ワンノブ・ポンプ(サイドチェイン風ダッキング)(`2026-12-23-one-knob-pump/`) | Linuxでビルド(Pro/Free)・DSPテスト31件(拍同期・ループ追従・段差なし・LOW ONLY の帯域分割)・UI描画確認、store/ 作成 | Windowsビルド&DAWで拍同期・カーブを耳で確認、次回はWeb「TAB譜メーカー」 |
 | 2026-12-24 | Web | TabKaku TAB譜メーカー(`2026-12-24-tab-maker/`) | npm ci・ビルド・テスト25件(入力操作・共有URL・MIDI・描画)・Playwright E2E 23項目成功、deploy.json(pages: tabkaku)配置 | 公開URL確認&実機で試聴・PNG・印刷確認、次回はキューが空なので新案3件を追加(Android から) |
 | 2026-12-25 | Android | 練習ロクオン RokuOn ワンタップ練習録音(`2026-12-25-practice-recorder/`)+キューに新案3件(Android/VST/Web、1件目を作成) | coreテスト28件成功(WAV読み書き・落ちたファイルの救出・メーター・無音カット・番号/連続日数)、スタブでの全Javaコンパイル確認(警告なし)、画面プレビューPNGで確認、Androidビルドは未実施(SDK取得不可) | Android Studioで実機ビルド&録音レベル・無音カットのしきい値確認、次回はVST「ドラム用ワンノブ・トランジェントシェイパー」 |
+| 2026-12-26 | VST | Hajiki ドラム用ワンノブ・トランジェントシェイパー(`2026-12-26-drum-transient-shaper/`) | Linuxでビルド(Pro/Free)・DSPテスト32件(レベル非依存・アタック±14dB・一定音は触らない・FOCUS分離・切替で段差なし)・UI描画確認、store/ 作成 | Windowsビルド&実際のドラムでPUNCHのかかり方確認、次回はWeb「ノルマ電卓」 |

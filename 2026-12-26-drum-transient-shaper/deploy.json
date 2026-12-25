@@ -1,0 +1,16 @@
+{
+  "type": "vst",
+  "target": "Hajiki",
+  "product": "Hajiki Free",
+  "cmake_flags": "-DHAJIKI_PRO=OFF -DHAJIKI_BUILD_TESTS=OFF",
+  "portfolio": {
+    "slug": "hajiki",
+    "title": "Hajiki",
+    "color": "rose",
+    "icon": "ti ti-drum",
+    "thumbLabel": "HAJIKI",
+    "description": "ドラムのアタックを1ノブで「立てる↔丸める」トランジェントシェイパー。入力レベルに左右されない検出と Before/After 切替。Pro はアタック/サステイン個別・検出の速さ・低域/高域だけ(VST3)。",
+    "tags": ["C++", "JUCE", "CMake", "DSP", "VST3"],
+    "category": "plugin"
+  }
+}
