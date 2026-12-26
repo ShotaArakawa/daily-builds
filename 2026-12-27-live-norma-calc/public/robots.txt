@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://normacalc.pages.dev/sitemap.xml

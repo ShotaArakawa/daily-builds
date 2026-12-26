@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ライブ ノルマ計算・バンド収支電卓｜1人あたりの持ち出しと黒字ライン - ノルマ電卓</title>
+    <meta name="description" content="ライブのチケットノルマ・チャージバック・出演者ドリンク・交通費・スタジオ代・物販を入れるだけで、バンドメンバー1人あたりの持ち出しと「何人呼べば黒字か」をすぐ計算。共有URLでメンバーに送れて、画像でも保存できます。無料・登録不要。" />
+    <link rel="canonical" href="https://normacalc.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ノルマ電卓 - ライブの収支を1人あたりで" />
+    <meta property="og:description" content="ノルマ・バック・経費・物販から、メンバー1人あたりの持ち出しと黒字になる集客数を計算。無料・登録不要。" />
+    <meta property="og:url" content="https://normacalc.pages.dev/" />
+    <meta property="og:image" content="https://normacalc.pages.dev/ogp.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f7a5c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"ノルマ電卓","alternateName":"NormaCalc","url":"https://normacalc.pages.dev/","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">¥</span> ノルマ電卓</a>
+      <nav class="nav"><a href="/norma/">ノルマとは</a><a href="/chargeback/">チャージバック</a></nav>
+      <button id="pro-btn" class="pro-badge" type="button">Pro</button>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>ライブのノルマ・収支計算<span class="h1-sub">メンバー1人あたりの持ち出しと「何人呼べば黒字か」</span></h1>
+        <p class="lead">チケット代・ノルマ・チャージバック・経費・物販を入れるだけ。<strong>1人いくら出すか</strong>と<strong>黒字になる集客数</strong>がすぐ分かります。<strong>共有URL</strong>でメンバーに送れて、画像でも保存できます。入力内容はどこにも送信されません。</p>
+      </section>
+
+      <div class="grid">
+        <form id="form" class="card form" autocomplete="off" onsubmit="return false">
+          <label class="field wide">公演名(任意)<input id="f-title" maxlength="60" placeholder="例: 12/27 下北沢 対バン" /></label>
+
+          <fieldset>
+            <legend>チケットとノルマ</legend>
+            <label class="field">チケット代(円)<input id="f-ticket" type="number" inputmode="numeric" min="0" step="100" /></label>
+            <label class="field">ノルマ枚数<input id="f-quota" type="number" inputmode="numeric" min="0" /></label>
+            <p class="hint">ノルマに届かなかった枚数 × チケット代を払う計算です。ノルマなしは 0。</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>チャージバック(バック)</legend>
+            <label class="field">方式<select id="f-backmode">
+              <option value="none">なし</option>
+              <option value="percent">チケット代の ○%</option>
+              <option value="fixed">1枚 ○円</option>
+            </select></label>
+            <label class="field back-only">何枚目から<input id="f-backfrom" type="number" inputmode="numeric" min="1" /></label>
+            <label class="field back-only"><span id="l-backvalue">割合(%)</span><input id="f-backvalue" type="number" inputmode="numeric" min="0" /></label>
+            <p class="hint back-only"><button type="button" class="linkish" id="b-backquota">ノルマ超過分から</button>・<button type="button" class="linkish" id="b-backfirst">1枚目から</button></p>
+          </fieldset>
+
+          <fieldset>
+            <legend>集客</legend>
+            <label class="field">予想の集客数(人)<input id="f-audience" type="number" inputmode="numeric" min="0" /></label>
+            <input id="f-audience-range" class="range" type="range" min="0" max="60" aria-label="集客数のスライダー" />
+          </fieldset>
+
+          <fieldset>
+            <legend>メンバー</legend>
+            <label class="field">出演メンバー数<input id="f-members" type="number" inputmode="numeric" min="1" max="50" /></label>
+            <label class="field">出演者ドリンク代(1人)<input id="f-drink" type="number" inputmode="numeric" min="0" step="100" /></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>経費(割り勘)</legend>
+            <div id="costs" class="costs"></div>
+            <button type="button" id="b-addcost" class="ghost small">+ 経費を追加</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>物販</legend>
+            <label class="field">お客さん1人あたりの物販売上(円)<input id="f-merch" type="number" inputmode="numeric" min="0" step="50" /></label>
+            <label class="field">原価率(%)<input id="f-merchrate" type="number" inputmode="numeric" min="0" max="100" /></label>
+          </fieldset>
+        </form>
+
+        <section class="card result" id="result" aria-live="polite">
+          <p class="r-label" id="r-label">メンバー1人あたり</p>
+          <p class="r-big" id="r-per">−¥0</p>
+          <p class="r-net">バンド全体 <strong id="r-net">¥0</strong></p>
+          <p class="r-be" id="r-be"></p>
+          <dl class="breakdown" id="r-breakdown"></dl>
+          <div class="chart" id="r-chart" aria-label="集客数ごとの収支グラフ"></div>
+          <div class="actions">
+            <button type="button" id="b-share" class="primary">共有URLをコピー</button>
+            <button type="button" id="b-image">画像で保存</button>
+            <button type="button" id="b-text">まとめ文をコピー</button>
+          </div>
+          <p class="toast" id="toast" role="status"></p>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>集客数ごとの早見表</h2>
+        <table class="tbl" id="r-table"><thead><tr><th>集客</th><th>バンド全体</th><th>1人あたり</th></tr></thead><tbody></tbody></table>
+      </section>
+
+      <section class="card" id="shows-card">
+        <h2>公演の記録と年間収支</h2>
+        <p class="hint">今の内容を日付つきで記録して、年ごとの合計を見られます(この端末のブラウザにだけ保存)。無料版は <span id="free-limit">3</span> 公演まで、Pro は無制限+CSV 書き出し。</p>
+        <div class="save-row">
+          <label class="field">公演日<input id="f-date" type="date" /></label>
+          <button type="button" id="b-save" class="primary">この公演を記録</button>
+          <button type="button" id="b-csv">CSV 書き出し <span class="pro-tag">Pro</span></button>
+        </div>
+        <div id="years"></div>
+        <table class="tbl" id="shows"><thead><tr><th>日付</th><th>公演名</th><th>集客</th><th>収支</th><th>1人</th><th></th></tr></thead><tbody></tbody></table>
+      </section>
+
+      <section class="card more">
+        <h2>あわせて使える</h2>
+        <ul>
+          <li><a href="https://setori.pages.dev/">Setori セトリメーカー</a> — 持ち時間の計算と足元用セトリの印刷</li>
+          <li><a href="https://mixirai.pages.dev/">MixIrai</a> — 音源の MIX 依頼の見積もりと依頼書</li>
+          <li><a href="/norma/">ライブのノルマとは?相場と減らし方</a></li>
+          <li><a href="/chargeback/">チャージバックの仕組みと計算例</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <button type="button" class="mini" id="mini" aria-label="計算結果へ移動"><span id="mini-label">1人あたり</span> <strong id="mini-per">¥0</strong> <span id="mini-be"></span></button>
+
+    <footer class="foot">
+      <p>ノルマ電卓 — 計算は目安です。実際の条件はライブハウスに確認してください。入力内容はサーバーに送信されません。</p>
+    </footer>
+
+    <dialog id="pro-dialog">
+      <form method="dialog">
+        <h2>ノルマ電卓 Pro(買い切り ¥300)</h2>
+        <ul>
+          <li>公演の記録が無制限(無料版は 3 公演まで)</li>
+          <li>年間収支を CSV で書き出し(Excel・スプレッドシートで開けます)</li>
+        </ul>
+        <p><a id="pro-buy" href="https://booth.pm/" target="_blank" rel="noopener">BOOTH で購入する</a>(ライセンスキーが届きます)</p>
+        <label class="field wide">ライセンスキー<input id="pro-key" placeholder="NC-XXXX-XXXX-XXXX" autocomplete="off" /></label>
+        <p class="hint" id="pro-msg"></p>
+        <div class="actions">
+          <button type="button" id="pro-activate" class="primary">有効にする</button>
+          <button value="close">閉じる</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
