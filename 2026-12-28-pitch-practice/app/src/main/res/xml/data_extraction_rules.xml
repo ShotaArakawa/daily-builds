@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="prefs.xml" />
+        <include domain="file" path="history.tsv" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="prefs.xml" />
+        <include domain="file" path="history.tsv" />
+    </device-transfer>
+</data-extraction-rules>
