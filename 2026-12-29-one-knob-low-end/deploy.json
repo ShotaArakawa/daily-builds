@@ -1,0 +1,16 @@
+{
+  "type": "vst",
+  "target": "Zuun",
+  "product": "Zuun Free",
+  "cmake_flags": "-DZUUN_PRO=OFF -DZUUN_BUILD_TESTS=OFF",
+  "portfolio": {
+    "slug": "zuun",
+    "title": "Zuun",
+    "color": "violet",
+    "icon": "ti ti-wave-sine",
+    "thumbLabel": "ZUUN",
+    "description": "1ノブでベースやキックに倍音とサブ(1オクターブ下)を足し、スマホの小さいスピーカーでも低音が聞こえるようにするプラグイン。低域のモノ化と先読みリミッター付き、PHONE ボタンでスマホ相当の聴こえ方を確認。Pro は帯域・倍音とサブの割合・モノ化の幅を調整(VST3)。",
+    "tags": ["C++", "JUCE", "CMake", "DSP", "VST3"],
+    "category": "plugin"
+  }
+}
