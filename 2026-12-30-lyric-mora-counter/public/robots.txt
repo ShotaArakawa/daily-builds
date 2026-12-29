@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /dict/
+Sitemap: https://otokazu.pages.dev/sitemap.xml

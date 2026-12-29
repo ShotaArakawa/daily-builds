@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>歌詞の音数カウント・韻チェッカー｜作詞の文字数(モーラ)を行ごとに数える - オトカズ</title>
+    <meta name="description" content="歌詞を貼るだけで行ごとの音数(モーラ・拍)を自動カウント。漢字の読みも自動で、「きゃ」は1音・「ー」「ん」「っ」も1音で数えます。メロの音数との差、母音の色分けで韻を見える化、行末の韻がそろう言葉の候補も。作詞・替え歌・ラップに。無料・登録不要。" />
+    <link rel="canonical" href="https://otokazu.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="オトカズ - 歌詞の音数カウント&韻チェッカー" />
+    <meta property="og:description" content="歌詞を貼るだけで行ごとの音数を自動カウント。メロとの差・母音の色分け・韻の候補。無料・登録不要。" />
+    <meta property="og:url" content="https://otokazu.pages.dev/" />
+    <meta property="og:image" content="https://otokazu.pages.dev/ogp.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#6d3fd0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"オトカズ","alternateName":"Otokazu","url":"https://otokazu.pages.dev/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">♪</span> オトカズ</a>
+      <nav class="nav"><a href="/mora/">音数の数え方</a><a href="/rhyme/">韻の見つけ方</a></nav>
+      <button id="pro-btn" class="pro-badge" type="button">Pro</button>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>歌詞の音数カウント&韻チェッカー</h1>
+        <p class="lead">歌詞を貼るだけで、<strong>行ごとの音数(モーラ)</strong>を数えます。漢字の読みも自動。<strong>メロの音数との差</strong>と、<strong>母音の色分け</strong>で韻が一目で分かります。歌詞はどこにも送信されません。</p>
+      </section>
+
+      <div class="grid">
+        <section class="card editor">
+          <label class="field">タイトル(任意)<input id="f-title" maxlength="80" placeholder="例: 新曲(仮)" /></label>
+          <label class="field">歌詞<textarea id="f-lyrics" rows="14" spellcheck="false" placeholder="ここに歌詞を貼り付け(1行 = 1フレーズ)。[Aメロ] [サビ] のような行は見出しとして数えません。"></textarea></label>
+          <div class="row-tools">
+            <label class="inline">数え方
+              <select id="f-mode">
+                <option value="mora">モーラ(ん・っ・ー も1音)</option>
+                <option value="syllable">音節(ん・っ・ー は前とまとめる)</option>
+              </select>
+            </label>
+            <span id="dict-status" class="dict" role="status"></span>
+          </div>
+          <details id="melody-box" class="melody">
+            <summary>メロの音数と比べる</summary>
+            <p class="hint">1行に1つ、メロの音数(<code>7</code>・<code>5+7</code>)を書くか、元の歌詞や仮歌詞をそのまま貼ってください。空行と見出しは飛ばして、上から順に歌詞の行と対応させます。</p>
+            <textarea id="f-melody" rows="6" spellcheck="false" placeholder="8&#10;8&#10;7&#10;9"></textarea>
+          </details>
+          <p class="hint">読みが違うときは、結果の言葉をタップして直せます(歌詞に <code>駅{えき}</code> の形で入ります)。</p>
+          <div class="buttons">
+            <button id="b-share" type="button" class="primary">共有URLをコピー</button>
+            <button id="b-copy" type="button">音数つきでコピー</button>
+            <button id="b-save" type="button">保存</button>
+            <button id="b-export" type="button">ファイルに書き出し <span class="pro-tag">Pro</span></button>
+            <button id="b-sample" type="button" class="ghost">サンプル</button>
+            <button id="b-clear" type="button" class="ghost">クリア</button>
+          </div>
+          <p id="toast" class="toast" role="status" aria-live="polite"></p>
+          <div id="saves" class="saves"></div>
+        </section>
+
+        <section class="card result" aria-label="解析結果">
+          <div class="summary">
+            <div><span class="k">行</span><b id="s-lines">0</b></div>
+            <div><span class="k">合計</span><b id="s-total">0</b><span class="u">音</span></div>
+            <div id="s-match-box" hidden><span class="k">メロと一致</span><b id="s-match">0/0</b></div>
+            <div id="s-unknown-box" hidden class="warn"><span class="k">読めない</span><b id="s-unknown">0</b></div>
+          </div>
+          <div class="legend" aria-label="母音の色">
+            <span class="m v-a">a</span><span class="m v-i">i</span><span class="m v-u">u</span><span class="m v-e">e</span><span class="m v-o">o</span><span class="m v-n">ん</span><span class="m v-q">っ</span>
+            <span class="legend-note">A・B… = 行末の母音がそろう行</span>
+          </div>
+          <ol id="rows" class="rows"></ol>
+          <div id="rhyme-box" class="rhyme-box" hidden>
+            <h2 id="rhyme-title">韻の候補</h2>
+            <p class="hint">行末の母音がそろう言葉です(3つそろうものから順に)。タップでコピー。</p>
+            <div id="rhyme-words" class="words"></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="about card">
+        <h2>使い方と数え方</h2>
+        <ul>
+          <li><strong>モーラ</strong>(拍)で数えます。「きゃ」「しゅ」は1音、「ー」「ん」「っ」もそれぞれ1音です。歌うときに「ん」「ー」を前の音と一緒に歌うなら<strong>音節</strong>に切り替えてください。</li>
+          <li>漢字の読みは辞書で自動判定します(初回だけ約18MBを読み込み、以後はキャッシュ)。読みが違うときは言葉をタップするか、<code>明日{あす}</code>・<code>|見つめ合う{みつめあう}</code> と書きます。</li>
+          <li>英語は母音のまとまりからの<strong>おおよその音節数</strong>(「約」と表示)です。数字は読みを書いてください(<code>2026{にせんにじゅうろく}</code>)。</li>
+          <li>行の右の <b>A</b>・<b>B</b> は、行末の母音2つがそろっている行どうしです。行をタップすると、その行末にそろう言葉の候補が出ます。</li>
+        </ul>
+        <p>詳しくは <a href="/mora/">歌詞の音数(モーラ)の数え方</a>・<a href="/rhyme/">歌詞の韻の見つけ方</a> へ。</p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>オトカズ — 作詞のための音数カウント。入力した歌詞はブラウザの中だけで処理し、送信しません。形態素解析: kuromoji.js(Apache-2.0)/ IPADIC。</p>
+    </footer>
+
+    <dialog id="dlg-reading" class="dlg">
+      <form method="dialog">
+        <h2>読みを直す</h2>
+        <p><b id="r-surface"></b> の読み(ひらがな・カタカナ)</p>
+        <input id="r-input" autocomplete="off" />
+        <p class="hint">歌詞に <code>{よみ}</code> の形で入ります。空にすると手入力の読みを外します。</p>
+        <div class="buttons"><button value="cancel" class="ghost">やめる</button><button id="r-ok" value="ok" class="primary">決定</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-pro" class="dlg">
+      <form method="dialog">
+        <h2>オトカズ Pro(買い切り ¥500)</h2>
+        <ul>
+          <li>歌詞の保存が無制限(無料は3曲まで)</li>
+          <li>音数つきテキスト(.txt)・表(.csv)のファイル書き出し</li>
+          <li>これからの追加機能も追加料金なし</li>
+        </ul>
+        <p><a id="buy-link" href="https://booth.pm/" target="_blank" rel="noopener">BOOTH で購入</a>すると、ライセンスキーが届きます。</p>
+        <label class="field">ライセンスキー<input id="pro-key" placeholder="OK-XXXX-XXXX-XXXX" autocomplete="off" /></label>
+        <p id="pro-msg" class="hint"></p>
+        <div class="buttons"><button value="cancel" class="ghost">閉じる</button><button id="pro-activate" type="button" class="primary">有効にする</button></div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

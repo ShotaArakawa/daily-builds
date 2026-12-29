@@ -1,0 +1,22 @@
+{
+  "name": "otokazu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "predev": "node scripts/copy-dict.mjs",
+    "build": "tsc --noEmit && node scripts/copy-dict.mjs && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "kuromoji": "^0.1.2"
+  }
+}

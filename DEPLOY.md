@@ -128,6 +128,7 @@ Web をデプロイすると、そのまま Search Console に登録してサイ
 | Tunetto | `tuner_start`(チューナー開始)/ `all_tuned`(全弦そろった)/ `tone_play`(基準音) |
 | TabKaku | `tab_export`(PNG・PDF・テキスト・MIDI の書き出し)/ `share_url`(共有URLのコピー)/ `preview_play`(試聴) |
 | ノルマ電卓 | `share_url`(共有URL・まとめ文のコピー)/ `image_export`(結果画像の保存)/ `show_save`(公演の記録) |
+| オトカズ | `lyrics_count`(自分の歌詞を初めて数えた)/ `share_url`(共有URLのコピー)/ `text_export`(音数つきテキストのコピー・書き出し) |
 
 ## VST の出品用素材セット
 
