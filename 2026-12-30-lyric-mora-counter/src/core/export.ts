@@ -14,7 +14,7 @@ export function toText(a: Analysis, title = ''): string {
     const rhyme = l.rhyme ? ` 韻${l.rhyme}` : '';
     out.push(`${l.text}　［${count}音${tgt}${rhyme}］`);
   }
-  out.push('', `合計 ${a.totalCount} 音 / ${a.lyricLines} 行 — 音数カウント オトカズ https://otokazu.pages.dev/`);
+  out.push('', `合計 ${a.totalCount} 音 / ${a.lyricLines} 行 — 音数カウント オトカズ https://otokazu-dzs.pages.dev/`);
   return out.join('\n');
 }
 

@@ -63,7 +63,7 @@ npx vite preview --port 4173 & node scripts/e2e.mjs   # Playwright での通し�
 
 ## デプロイ・公開手順
 
-1. main に push すると GitHub Actions が `deploy.json` を見て Cloudflare Pages(プロジェクト名 `otokazu`)に公開 → `https://otokazu.pages.dev`
+1. main に push すると GitHub Actions が `deploy.json` を見て Cloudflare Pages(プロジェクト名 `otokazu`)に公開 → `https://otokazu-dzs.pages.dev`(`otokazu.pages.dev` は使用済みだったため Cloudflare が `-dzs` を付けた。URL 差し替え済み)
 2. Search Console への登録とサイトマップ送信も Deploy が自動で行う
 3. 公開URLが違う名前になった場合は、`index.html`・`mora/` `rhyme/` の canonical / og:url、`public/robots.txt`・`public/sitemap.xml`、`src/core/export.ts` の URL を差し替える
 

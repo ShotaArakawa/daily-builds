@@ -90,7 +90,7 @@ await p2.close();
 // 音数つきコピー
 await page.click('#b-copy');
 const txt = await page.evaluate(() => navigator.clipboard.readText());
-ok(txt.includes('# テスト曲') && txt.includes('音 / メロ') && txt.includes('otokazu.pages.dev'), '音数つきテキスト');
+ok(txt.includes('# テスト曲') && txt.includes('音 / メロ') && txt.includes('otokazu-dzs.pages.dev'), '音数つきテキスト');
 const ev = await page.evaluate(() => window.__ev);
 ok(ev.includes('share_url') && ev.includes('text_export'), 'イベント share_url / text_export');
 
