@@ -277,5 +277,27 @@
       ]
     },
     "firstDeployedAt": "2026-12-26T18:30:02+00:00"
+  },
+  "2026-12-30-lyric-mora-counter": {
+    "kind": "web",
+    "type": "pages",
+    "url": "https://otokazu-dzs.pages.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/daily-builds/tree/main/2026-12-30-lyric-mora-counter",
+    "portfolio": {
+      "slug": "otokazu",
+      "title": "オトカズ Otokazu",
+      "category": "web",
+      "color": "violet",
+      "icon": "ti ti-pencil",
+      "thumbLabel": "OTOKAZU",
+      "description": "歌詞を貼るだけで行ごとの音数(モーラ)を数える作詞ツール。漢字の読みは辞書で自動、メロの音数との差、母音の色分けで韻を見える化、行末の韻がそろう言葉の候補。完全クライアント側。Pro は保存無制限とファイル書き出し。",
+      "tags": [
+        "TypeScript",
+        "Vite",
+        "kuromoji.js",
+        "静的サイト"
+      ]
+    },
+    "firstDeployedAt": "2026-12-29T18:35:56+00:00"
   }
 }
