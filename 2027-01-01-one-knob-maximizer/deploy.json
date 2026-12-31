@@ -1,0 +1,16 @@
+{
+  "type": "vst",
+  "target": "Atsu",
+  "product": "Atsu Free",
+  "cmake_flags": "-DATSU_PRO=OFF -DATSU_BUILD_TESTS=OFF",
+  "portfolio": {
+    "slug": "atsu",
+    "title": "Atsu",
+    "color": "rose",
+    "icon": "ti ti-volume",
+    "thumbLabel": "ATSU",
+    "description": "1ノブで音圧を上げつつトゥルーピーク -1dBTP で止める配信向けマキシマイザー。目標 LUFS(YouTube/Spotify -14・Apple Music -16)との差を色で知らせ、MATCH で原音と同じ音量のまま聴き比べ。Pro は天井・リリース・スタイル3種・ステレオ幅・LUFS 自動合わせ(VST3)。",
+    "tags": ["C++", "JUCE", "CMake", "DSP", "VST3"],
+    "category": "plugin"
+  }
+}
