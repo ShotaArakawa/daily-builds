@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kokuchi.pages.dev/sitemap.xml

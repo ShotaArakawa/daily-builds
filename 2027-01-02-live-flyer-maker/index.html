@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ライブ告知画像メーカー｜X・Instagram 用の告知画像と告知文を無料で作成 - 告知メーカー</title>
+    <meta name="description" content="日付・会場・OPEN/START・チケット代・出演者を入れるだけで、ライブの告知画像(正方形・縦長・ストーリー・横長)と X・Instagram・LINE 用の告知文を同時に作成。自分の出番を強調、背景写真も使えます。無料・登録不要、入力内容は送信されません。" />
+    <link rel="canonical" href="https://kokuchi.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="告知メーカー - ライブ告知画像と告知文をまとめて作成" />
+    <meta property="og:description" content="日付・会場・出演者を入れるだけで、X・Instagram 用のライブ告知画像と告知文ができる。無料・登録不要。" />
+    <meta property="og:url" content="https://kokuchi.pages.dev/" />
+    <meta property="og:image" content="https://kokuchi.pages.dev/ogp.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff4d6d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"告知メーカー","alternateName":"Kokuchi","url":"https://kokuchi.pages.dev/","applicationCategory":"DesignApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">!</span> 告知メーカー</a>
+      <nav class="nav"><a href="/guide/">告知文の書き方</a><a href="/size/">画像サイズ</a></nav>
+      <button id="pro-btn" class="pro-badge" type="button">Pro</button>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>ライブ告知画像メーカー<span class="h1-sub">X・Instagram 用の告知画像と告知文を、入力ひとつでまとめて</span></h1>
+        <p class="lead">日付・会場・OPEN/START・チケット代・出演者を入れるだけ。<strong>4 サイズの画像</strong>と<strong>そのまま貼れる告知文</strong>ができます。自分の出番は色で強調。入力内容はこの端末にだけ保存され、どこにも送信されません。</p>
+      </section>
+
+      <div class="grid">
+        <section class="card preview-card" aria-label="プレビュー">
+          <div class="tabs" id="sizes" role="tablist" aria-label="画像サイズ">
+            <button type="button" data-size="square" role="tab">正方形</button>
+            <button type="button" data-size="portrait" role="tab">縦長 4:5</button>
+            <button type="button" data-size="story" role="tab">ストーリー</button>
+            <button type="button" data-size="wide" role="tab">横長 16:9</button>
+          </div>
+          <p class="size-hint" id="size-hint"></p>
+          <div class="canvas-wrap" id="canvas-wrap"><canvas id="preview" width="1080" height="1080" aria-label="告知画像のプレビュー"></canvas></div>
+
+          <div class="tpl-row" id="templates" aria-label="テンプレート">
+            <button type="button" data-tpl="stage">ステージ</button>
+            <button type="button" data-tpl="paper">ペーパー</button>
+            <button type="button" data-tpl="neon" class="pro-only">ネオン</button>
+            <button type="button" data-tpl="pop" class="pro-only">ポップ</button>
+            <button type="button" data-tpl="ticket" class="pro-only">チケット</button>
+          </div>
+          <div class="swatches" id="accents" aria-label="アクセントカラー">
+            <label class="swatch-custom" title="好きな色">＋<input id="f-accent" type="color" value="#ff4d6d" /></label>
+          </div>
+
+          <div class="media">
+            <label class="file-btn">背景写真<input id="f-photo" type="file" accept="image/*" /></label>
+            <button type="button" id="b-photo-clear" class="linkish" hidden>写真を外す</button>
+            <label class="dim" id="dim-row" hidden>暗さ<input id="f-dim" type="range" min="0" max="0.9" step="0.05" /></label>
+            <label class="file-btn pro-lock">ロゴ<input id="f-logo" type="file" accept="image/*" /></label>
+            <button type="button" id="b-logo-clear" class="linkish" hidden>ロゴを外す</button>
+            <label class="check" id="credit-row" hidden><input id="f-credit" type="checkbox" /> クレジットを入れる</label>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="b-png" class="primary">画像を保存(PNG)</button>
+            <button type="button" id="b-zip">4サイズまとめて保存(ZIP)</button>
+            <button type="button" id="b-share" hidden>共有・写真に保存</button>
+          </div>
+          <p class="hint" id="save-note"></p>
+        </section>
+
+        <form id="form" class="card form" autocomplete="off" onsubmit="return false">
+          <div class="form-head">
+            <h2>公演の内容</h2>
+            <span><button type="button" class="linkish" id="b-sample">例を入れる</button> ・ <button type="button" class="linkish" id="b-clear">空にする</button></span>
+          </div>
+          <label class="field wide">イベント名<input id="f-title" maxlength="60" placeholder="例: NIGHT CIRCUIT vol.7" /></label>
+          <label class="field">日付<input id="f-date" type="date" /></label>
+          <label class="field">地名(任意)<input id="f-area" maxlength="20" placeholder="例: 下北沢" /></label>
+          <label class="field wide">会場<input id="f-venue" maxlength="40" placeholder="例: LIVE HOUSE BASEMENT" /></label>
+          <label class="field">OPEN<input id="f-open" type="time" /></label>
+          <label class="field">START<input id="f-start" type="time" /></label>
+          <label class="field">前売(円)<input id="f-adv" type="number" inputmode="numeric" min="0" step="100" placeholder="2500" /></label>
+          <label class="field">当日(円)<input id="f-door" type="number" inputmode="numeric" min="0" step="100" placeholder="3000" /></label>
+          <label class="field">ドリンク代(円・別途)<input id="f-drink" type="number" inputmode="numeric" min="0" step="100" placeholder="600" /></label>
+          <label class="field wide">出演者(1行に1組。出番の時刻を前に付けてもOK)<textarea id="f-acts" rows="5" maxlength="600" placeholder="19:00 ハルカゼ&#10;19:40 the sleepwalkers&#10;20:20 ミナモ"></textarea></label>
+          <label class="field wide">自分の名前(出演者の中で色をつけて強調)<input id="f-me" maxlength="40" placeholder="例: ミナモ" /></label>
+          <label class="field wide">予約URL(任意)<input id="f-url" type="url" maxlength="300" placeholder="https://..." /></label>
+          <label class="field wide">予約のひとこと(任意)<input id="f-tnote" maxlength="60" placeholder="例: 取り置きは DM でも受付中" /></label>
+          <label class="field wide">ひとこと(任意)<input id="f-note" maxlength="80" placeholder="例: 新曲やります!" /></label>
+          <p class="hint">入力はこの端末に自動で保存され、次に開いたときも残っています。</p>
+        </form>
+
+        <section class="card post-card" aria-label="告知文">
+          <div class="form-head">
+            <h2>告知文</h2>
+            <div class="tabs small" id="posts" role="tablist">
+              <button type="button" data-post="x" role="tab">X</button>
+              <button type="button" data-post="insta" role="tab">Instagram</button>
+              <button type="button" data-post="line" role="tab">LINE</button>
+            </div>
+          </div>
+          <textarea id="post" rows="11" aria-label="告知文"></textarea>
+          <div class="post-foot">
+            <span id="post-count" class="count"></span>
+            <button type="button" id="b-copy" class="primary">コピー</button>
+          </div>
+          <p class="hint">画像と一緒に貼るだけ。直したいところはこの欄で書き換えてからコピーできます(公演の内容を変えると作り直されます)。</p>
+        </section>
+
+        <section class="card tour-card" aria-label="ツアー一括作成">
+          <div class="form-head">
+            <h2>ツアー一括作成 <span class="pro-tag">Pro</span></h2>
+          </div>
+          <p class="hint">1行に1公演(日付・会場・OPEN/START)。出演者や料金・予約は上の内容を引き継いで、公演ごとの画像と日程まとめ画像を一度に作ります。</p>
+          <textarea id="f-tour" rows="5" maxlength="3000" placeholder="2/7 名古屋 CLUB QUATTRO 17:30/18:00&#10;2/8 大阪 ROCKTOWN 17:30/18:00&#10;2/14 渋谷 WWW 18:00/18:30"></textarea>
+          <p class="hint" id="tour-status"></p>
+          <div class="actions">
+            <button type="button" id="b-tour-zip">全公演の画像を保存(ZIP)</button>
+            <button type="button" id="b-tour-png">日程まとめ画像を保存</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="more">
+        <h2>使い方のヒント</h2>
+        <ul>
+          <li><strong>出番の時刻</strong>は出演者の行頭に「19:40 バンド名」と書くと画像と告知文に入ります。自分の名前を入れると、その行に色がつきます。</li>
+          <li>X の投稿には<strong>横長 16:9</strong> か<strong>正方形</strong>、Instagram の投稿には<strong>縦長 4:5</strong>、ストーリーには<strong>ストーリー 9:16</strong> がおすすめです(<a href="/size/">SNS 画像サイズ一覧</a>)。</li>
+          <li>告知は「1か月前・1週間前・前日・当日」の4回が目安。文例は<a href="/guide/">ライブ告知文の書き方</a>にまとめています。</li>
+        </ul>
+        <p class="sister">ほかのツール: <a href="https://setori.pages.dev/" rel="noopener">Setori セトリメーカー</a> ・ <a href="https://normacalc.pages.dev/" rel="noopener">ノルマ電卓</a> ・ <a href="https://otokazu-dzs.pages.dev/" rel="noopener">オトカズ(作詞の音数)</a></p>
+      </section>
+    </main>
+
+    <div class="save-bar" id="save-bar">
+      <button type="button" id="b-top">↑ 画像を見る</button>
+      <button type="button" id="b-png2" class="primary">画像を保存</button>
+    </div>
+
+    <dialog id="pro-dlg" class="dlg">
+      <form method="dialog" class="dlg-body" onsubmit="return false">
+        <h2>告知メーカー Pro(買い切り ¥500)</h2>
+        <p id="pro-reason" class="pro-reason"></p>
+        <ul>
+          <li>テンプレートが 5 種類に(ネオン・ポップ・チケット)</li>
+          <li>画像のクレジット表示を消せる</li>
+          <li>バンドのロゴを画像に入れられる</li>
+          <li>ツアー一括作成(全公演の画像+日程まとめ画像)</li>
+        </ul>
+        <p><a id="pro-buy" class="primary-link" href="https://booth.pm/" target="_blank" rel="noopener">BOOTH でライセンスキーを買う</a></p>
+        <label class="field wide">ライセンスキー<input id="pro-key" placeholder="KK-XXXX-XXXX-XXXX" autocomplete="off" /></label>
+        <p id="pro-msg" class="hint" role="status"></p>
+        <div class="actions">
+          <button type="button" id="pro-activate" class="primary">有効にする</button>
+          <button type="button" id="pro-close">閉じる</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <footer class="foot">告知メーカー Kokuchi ・ 画像はすべてこの端末の中で作られます ・ <a href="/guide/">告知文の書き方</a> ・ <a href="/size/">画像サイズ一覧</a></footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
